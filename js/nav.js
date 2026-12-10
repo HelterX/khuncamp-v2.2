@@ -17,7 +17,7 @@
   function href(p) { return /^(https?:)?\/\//.test(p) ? p : prefix + p; }
 
   var GAMES = [
-    ["Mobile Legends", "mobile-legends", "KtqlF9aHLjE", "191,858"],
+    ["Mobile Legends", "mobile-legends", "KtqlF9aHLjE", "235,769"],
     ["Genshin Impact", "genshin-impact", "4wFccc5T1nk", "20,692"],
     ["Honkai: Star Rail", "honkai-star-rail", "9fmEzYZCbq4", "17,912"],
     ["Zenless Zone Zero", "zenless-zone-zero", "aVQeU23R_rA", "16,187"],
@@ -25,7 +25,7 @@
     ["Limbus Company", "limbus-company", "qdast5G6Pjc", "9,620"]
   ];
   // fallbacks, replaced from data/stats.json when it loads
-  var STAT = { subs: "71.4K", views: "781K", hours: "38.2K", monthly: "208K", asof: "Nov 17, 2026" };
+  var STAT = { subs: "73.6K", views: "781K", hours: "38.2K", monthly: "208K", asof: "Nov 17, 2026" };
 
   var ITEMS = [
     { label: "Reactions", href: "./#top-reactions" },
