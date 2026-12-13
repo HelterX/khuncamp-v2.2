@@ -1,6 +1,6 @@
 {
   "_how_to_update": "Edit the numbers below about once a month from YouTube Studio, set as_of to the last day of the 28 day window, and commit. Use plain numbers (895000, not 895K). Use null for anything not known yet. monthly_audience is Studio's Monthly audience (viewers). Never add revenue. An automated feed can overwrite this file later in the same shape. A daily job (scripts/update-stats.mjs) refreshes subscribers_total, videos.<id>.views and live_as_of; it never touches the 28 day numbers, monthly_audience or as_of.",
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "channels": {
     "khunshawn": {
       "as_of": "2026-11-17",
@@ -19,25 +19,25 @@
       },
       "videos": {
         "KtqlF9aHLjE": {
-          "views": 239933
+          "views": 240752
         },
         "4wFccc5T1nk": {
-          "views": 22714
+          "views": 22761
         },
         "9fmEzYZCbq4": {
-          "views": 19412
+          "views": 19468
         },
         "aVQeU23R_rA": {
-          "views": 17164
+          "views": 17231
         },
         "-ZPMGSPmHxM": {
-          "views": 12559
+          "views": 12566
         },
         "qdast5G6Pjc": {
-          "views": 9677
+          "views": 9678
         }
       },
-      "live_as_of": "2026-12-12"
+      "live_as_of": "2026-12-13"
     }
   }
 }
