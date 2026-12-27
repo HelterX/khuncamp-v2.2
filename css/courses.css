@@ -20,3 +20,13 @@
 .cr-soon { display: inline-block; margin-top: 1rem; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); }
 .cr-ad { display: flex; align-items: center; justify-content: center; min-height: 6rem; margin-top: 4rem; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); border: 1px dashed var(--hairline); }
 .cr-note { margin-top: 2rem !important; font-size: 0.84rem; color: var(--ink-faint); }
+.cr-narrow { max-width: 46rem; }
+.cr-form { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 2.2rem; padding: 1.8rem; background: var(--obsidian-surface); border-top: 2px solid #ff2e4d; }
+.cr-form label { margin-top: 0.6rem; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); }
+.cr-form input:not(.cr-hp) { width: 100%; padding: 0.85rem 1rem; font: inherit; color: var(--ink); background: var(--obsidian); border: 1px solid var(--hairline); border-radius: 2px; }
+.cr-form input:focus-visible { outline: 2px solid var(--cream); outline-offset: 1px; }
+.cr-form .cr-btn { align-self: flex-start; margin-top: 1.2rem; cursor: pointer; }
+.cr-form .cr-btn:disabled { opacity: 0.6; cursor: default; }
+.cr-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cr-status { min-height: 1.6rem; color: var(--cream); }
+.cr-note a { text-decoration: underline; }
