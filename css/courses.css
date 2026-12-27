@@ -1,0 +1,22 @@
+/* Courses page. Loaded after style.css; every selector is cr- prefixed. */
+.cr { max-width: 70rem; margin: 0 auto; padding: 8.5rem var(--page-m) 6rem; color: var(--ink-dim); line-height: 1.7; }
+.cr h1, .cr h2, .cr h3 { font-family: var(--font-head); font-weight: 700; color: var(--ink); line-height: 1.12; }
+.cr h1 { margin: 0.9rem 0 1.1rem; font-size: clamp(2.3rem, 5.4vw, 4.2rem); text-transform: uppercase; }
+.cr h2 { margin: 0 0 1.2rem; font-size: clamp(1.6rem, 3vw, 2.3rem); text-transform: uppercase; }
+.cr h3 { margin: 0.6rem 0 0.5rem; font-size: 1.2rem; text-transform: none; }
+.cr p { margin: 0; }
+.cr-lede { max-width: 38rem; font-size: 1.1rem; }
+.cr-kick { font-family: var(--font-head); font-weight: 600; font-size: 0.76rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream); }
+.cr-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+.cr-btn { display: inline-block; padding: 0.95rem 1.6rem; font-family: var(--font-head); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; background: #ff2e4d; border: 1px solid #ff2e4d; border-radius: 2px; }
+.cr-btn:hover { background: #ff4862; }
+.cr-btn.is-outline { background: transparent; color: var(--ink); border-color: var(--hairline); }
+.cr-btn.is-outline:hover { border-color: var(--cream); color: var(--cream); }
+.cr-sec { padding-top: 4rem; margin-top: 4rem; border-top: 1px solid var(--hairline); }
+.cr-player { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; margin-top: 1.4rem; background: var(--obsidian-surface); border: 1px dashed var(--hairline); }
+.cr-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cr-mods { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+.cr-mod { padding: 1.5rem; background: var(--obsidian-surface); border-top: 2px solid #ff2e4d; }
+.cr-soon { display: inline-block; margin-top: 1rem; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); }
+.cr-ad { display: flex; align-items: center; justify-content: center; min-height: 6rem; margin-top: 4rem; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); border: 1px dashed var(--hairline); }
+.cr-note { margin-top: 2rem !important; font-size: 0.84rem; color: var(--ink-faint); }

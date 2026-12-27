@@ -32,6 +32,7 @@
     { label: "Games", panel: "games", href: "brands#games" },
     { label: "Events", href: "events" },
     { label: "Books", href: "books" },
+    { label: "Courses", href: "courses" },
     { label: "About", href: "founder" }
   ];
 
@@ -75,7 +76,7 @@
 
     var mob = nav.querySelector("#nav-mobile-menu");
     if (mob) {
-      var items = ["Reactions|./#top-reactions", "Games|brands#games", "Events|events", "Books|books", "About|founder"];
+      var items = ["Reactions|./#top-reactions", "Games|brands#games", "Events|events", "Books|books", "Courses|courses", "About|founder"];
       mob.innerHTML = '<ol class="nm-m">' + items.map(function (s, i) { var p = s.split("|"); return '<li><a href="' + esc(href(p[1])) + '"><i>0' + (i + 1) + "</i>" + esc(p[0]) + "</a></li>"; }).join("") + "</ol>" +
         '<a class="nm-mb" href="' + esc(href("brands?src=nav")) + '"><b>For brands</b><span>Media kit, numbers and the inquiry form. Pricing on request.</span></a>' +
         '<div class="nm-ms"><a href="' + SUB + '" target="_blank" rel="noopener">Subscribe</a><a href="https://www.youtube.com/@KhunShawn" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@khunshawn1" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/KhunShawnReacts" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/in/shawn-arrington-/" target="_blank" rel="noopener">LinkedIn</a></div>';
