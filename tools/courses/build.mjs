@@ -20,7 +20,7 @@ const OUT_FREE = join(ROOT, "courses", "free");
 const NOINDEX = true; // set to false, and add the pages to sitemap.xml, when Shawn approves the launch
 const CSS_V = 5;
 const STATION_CSS_V = 3;
-const PRO_CSS_V = 1;
+const PRO_CSS_V = 2;
 const SHOW_AD_SLOTS = false; // AdSense is off until Shawn says yes; the slots stay in the page, hidden
 const EMAIL = "Shawn@getkhuncamp.com";
 
@@ -38,9 +38,20 @@ const checkout = {
   cap: 100,
   ready: PRO_READY,
   page: PRO_PAGE,
-  // link attributes for a buy button; fallback is where it goes before checkout opens
-  buy: (plan, fallback = PRO_PAGE) => (PRO_READY ? `href="${esc(GUMROAD[plan])}" data-gumroad-overlay-checkout="true"` : `href="${fallback}"`),
+  // href for a buy button; fallback is where it goes before checkout opens.
+  // No data-gumroad-overlay-checkout and no ?wanted=true: gumroad.js then leaves the site instead of opening the overlay.
+  buy: (plan, fallback = PRO_PAGE) => `href="${PRO_READY ? esc(GUMROAD[plan]) : fallback}"`,
 };
+
+// The site's smooth scroll would move the page behind the open overlay instead of scrolling the overlay.
+const overlayScrollFix = `  <script>
+    new MutationObserver(function () {
+      [].forEach.call(document.body.children, function (el) {
+        if (el.shadowRoot && el.shadowRoot.querySelector(".widget")) el.setAttribute("data-lenis-prevent", "");
+      });
+    }).observe(document.body, { childList: true });
+  </script>
+`;
 
 const slug = (path) => path.split("/").pop().replace(/\.md$/, "");
 const write = (path, text) => writeFileSync(path, text.replace(/\r\n/g, "\n"));
@@ -207,7 +218,7 @@ ${after}
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script src="/js/nav.js?v=17"></script>
   <script src="/js/tracking.js?v=5"></script>
-${scripts}  <script src="/js/main.js?v=22"></script>
+${sheet && PRO_READY ? overlayScrollFix : ""}${scripts}  <script src="/js/main.js?v=22"></script>
 </body>
 </html>
 `;

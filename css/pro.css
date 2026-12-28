@@ -172,3 +172,4 @@ main.nb-wrap .nb-finish h2 { font-family: var(--f-slam) !important; }
 .nb-wrap .nb-sec > h2 { text-transform: none; }
 .nb-wrap p a { text-decoration: underline; }
 .nb-wrap .nb-faq a { color: var(--ink); }
+.nb-wrap .nb-note { margin-top: 24px; background: var(--purple-ink); }
