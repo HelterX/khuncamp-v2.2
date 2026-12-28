@@ -1,0 +1,132 @@
+{
+  "quickLessons": [
+    "1.1",
+    "1.2"
+  ],
+  "quickPrompt": "ROLE: You are my planning partner and a senior creator coach.\n\nCONTEXT: Below I describe an idea out loud. It may ramble. Pull out the goal, who it is for, and any number or deadline I say.\n\nCOMMAND: Turn it into a plan. Give me 3 ways to do it, then pick the one you would choose and say why in one line.\n\nFORMAT: A 5-step checklist for your pick, under 150 words. End with the one thing I should do in the next 10 minutes.\nQA before you answer:\n1) keep every fact I said\n2) add no facts I did not say\n3) plain words a beginner can follow\n\nMY IDEA:\n[hit the mic and say it in one breath]",
+  "example": {
+    "said": "I stream games three nights a week but I never post Shorts. I want 3 Shorts a week and I can't spend more than an hour on it.",
+    "options": [
+      "A) Scrub each stream by hand for the best moment.",
+      "B) Drop a marker live every time chat pops off, then cut only the markers.",
+      "C) Have an AI find moments from the stream transcript."
+    ],
+    "pick": "Pick: B. No new tools, and you only cut what you already flagged, so it fits in an hour.",
+    "steps": [
+      "Set one hotkey in your recording app that drops a marker.",
+      "Hit it whenever chat reacts. Aim for 5 a stream.",
+      "After the stream, cut the 3 best markers to under 45 seconds.",
+      "Add one line of on-screen text that sets up the moment.",
+      "Schedule them for Monday, Wednesday and Friday."
+    ],
+    "next": "Next 10 minutes: set the marker hotkey and test it once."
+  },
+  "levels": [
+    {
+      "key": "beginner",
+      "name": "Beginner",
+      "n": 1,
+      "from": 0,
+      "to": 1,
+      "title": "Talk to AI so it does what you mean",
+      "blurb": "Map who does what, then learn the four-part prompt.",
+      "tag": "AI"
+    },
+    {
+      "key": "builder",
+      "name": "Builder",
+      "n": 2,
+      "from": 2,
+      "to": 5,
+      "title": "Build the team and the video factory",
+      "blurb": "Lanes, guardrails, and raw recording to finished edit.",
+      "tag": "BUILD"
+    },
+    {
+      "key": "operator",
+      "name": "Operator",
+      "n": 3,
+      "from": 6,
+      "to": 9,
+      "title": "Package it, ship it, watch it run",
+      "blurb": "Titles, thumbnails, members-first uploads, links and checks.",
+      "tag": "SHIP"
+    },
+    {
+      "key": "expert",
+      "name": "Expert",
+      "n": 4,
+      "from": 10,
+      "to": 13,
+      "title": "Go local, go deep, go public",
+      "blurb": "Offline AI, data-driven picks, AI video craft and building in public.",
+      "tag": "EXPERT"
+    }
+  ],
+  "tips": {
+    "0": "I approve, agents do the work. Draw your chain of command first. Every station after this builds on it.",
+    "1": "Say Role, Context, Command, Format out loud while you dictate. I use those four parts on every single prompt.",
+    "2": "The locked ones are the exact files I run. Do the Community Service lessons first. They're what make Pro click.",
+    "3": "I say yes once per task and every session reads it from one file. That's how I stopped babysitting agents.",
+    "5": "These rules came from 292 of my own Shorts. Not theory.",
+    "11": "My megas get about 9x the views of short reactions. The numbers told me that, not my gut.",
+    "12": "Watch two of these, then rate one with my lens. You'll start spotting slop fast."
+  },
+  "introTip": "Hey, I'm Shawn. I run my channel with a team of AI agents and I approve every step. This is the path I'd take if I started today. Do the first win, then follow the stations.",
+  "finishTip": "That's the Community Service path. Pro is what I actually run every day, file for file.",
+  "proof": [
+    {
+      "b": "70K+",
+      "t": "subscribers on KhunShawn"
+    },
+    {
+      "b": "292",
+      "t": "of our own Shorts behind the Shorts rules"
+    },
+    {
+      "b": "~9x",
+      "t": "views on our megas vs short reactions"
+    },
+    {
+      "b": "__LESSONS__",
+      "t": "lessons on one path"
+    }
+  ],
+  "finishPicks": [
+    "2.3",
+    "3.3",
+    "4.3",
+    "7.2",
+    "10.2",
+    "12.5"
+  ],
+  "minutesPerLesson": 10,
+  "waitlistAction": "https://formspree.io/f/xbgrqqbr",
+  "verdicts": [
+    [
+      0,
+      "NOT STARTED"
+    ],
+    [
+      0.1,
+      "WARMING UP"
+    ],
+    [
+      3,
+      "SOLID START"
+    ],
+    [
+      6,
+      "SOLID"
+    ],
+    [
+      9,
+      "PEAK"
+    ],
+    [
+      10,
+      "10/10 GG"
+    ]
+  ],
+  "tierShort": "Community Service"
+}

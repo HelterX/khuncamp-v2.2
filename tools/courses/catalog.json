@@ -1,5 +1,5 @@
 {
-  "version": "3.0",
+  "version": "3.1",
   "title": "Khun Camp AI Automations",
   "tiers": {
     "free": {
@@ -10,6 +10,10 @@
       "cta": "Get Pro",
       "href": "/pro-waitlist"
     }
+  },
+  "tierLabels": {
+    "free": "Community Service Content",
+    "pro": "Pro"
   },
   "flagship": {
     "id": "flagship",
@@ -118,15 +122,14 @@
       "status": "scheduled",
       "availableFrom": "2026-12-29T17:00:00Z"
     },
-    "0aXUsaeYGf0": {
-      "title": "🎬 Tokinada Bankai vs Shunsui AI Bleach | Reaction",
-      "status": "scheduled",
-      "availableFrom": "2026-12-28T00:00:00Z"
-    },
     "Xx9gZ3_1H94": {
       "title": "😂 Akatsuki vs Espada AI Battle Is SLOP | Reaction",
       "status": "scheduled",
-      "availableFrom": "2026-12-29T00:00:00Z"
+      "availableFrom": "2026-12-29T14:00:00Z"
+    },
+    "-_n-JR0a8zQ": {
+      "title": "🎬 Tokinada Bankai vs Shunsui AI Bleach | Reaction",
+      "status": "live"
     }
   },
   "modules": [
@@ -620,8 +623,8 @@
           "title": "Spotting AI slop",
           "outcome": "Call out melted faces, floaty motion and no story.",
           "videoIds": [
-            "0aXUsaeYGf0",
-            "Xx9gZ3_1H94"
+            "Xx9gZ3_1H94",
+            "-_n-JR0a8zQ"
           ],
           "videoStatus": "scheduled",
           "resources": []
