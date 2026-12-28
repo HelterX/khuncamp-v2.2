@@ -189,3 +189,9 @@ main.nb-wrap .nb-finish h2 { font-family: var(--f-slam) !important; }
 .aff-kit a { display: flex; flex-direction: column; gap: .5rem; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: .7rem; height: 100%; }
 .aff-kit img { width: 100%; height: auto; border-radius: 8px; }
 .aff-kit span { font-family: var(--f-hud); font-size: .74rem; overflow-wrap: anywhere; }
+
+/* one plan: centred, not half a row */
+.nb-plans.is-single { grid-template-columns: minmax(0, 540px); justify-content: center; }
+/* join button before signups open */
+.nb-wrap .nb-btn.is-off { opacity: .6; cursor: default; }
+.nb-wrap .nb-btn.is-off:hover { transform: none; box-shadow: 0 3px 0 var(--ink); }

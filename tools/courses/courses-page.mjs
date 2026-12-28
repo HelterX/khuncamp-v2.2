@@ -75,7 +75,7 @@ export function renderCourses({ catalog, ok, C, esc, freeHref, showAds, email, c
 
   const lessonHtml = (l) => {
     if (l.pro) {
-      return `<li class="nb-lesson is-pro" id="${anchor(l.id)}" data-lesson="${esc(l.id)}"><div class="nb-lrow"><span class="nb-lock" aria-hidden="true">${LOCK}</span><div class="nb-ltxt"><span class="nb-lid">PRO // ${esc(l.id)}</span><h4>${esc(l.title)}</h4><p class="nb-teaser">${esc(l.teaser)}</p><div class="nb-frost" aria-hidden="true"><i></i><i></i><i></i></div><p>${esc(l.outcome)}</p><a class="nb-link nb-unlock" ${buy("monthly")}>Get Pro &middot; ${price.monthly}/mo &rarr;</a></div></div></li>`;
+      return `<li class="nb-lesson is-pro" id="${anchor(l.id)}" data-lesson="${esc(l.id)}"><div class="nb-lrow"><span class="nb-lock" aria-hidden="true">${LOCK}</span><div class="nb-ltxt"><span class="nb-lid">PRO // ${esc(l.id)}</span><h4>${esc(l.title)}</h4><p class="nb-teaser">${esc(l.teaser)}</p><div class="nb-frost" aria-hidden="true"><i></i><i></i><i></i></div><p>${esc(l.outcome)}</p><a class="nb-link nb-unlock" ${buy()}>Get Pro &middot; ${price}/mo &rarr;</a></div></div></li>`;
     }
     const vids = l.embeds.length ? `<div class="nb-vids">${l.embeds.map(yt).join("")}</div>` : "";
     const note = l.note ? `<p class="nb-soon">${esc(l.note)}</p>` : "";
@@ -205,8 +205,9 @@ ${path}
 <p>The ${nPro} Pro lessons fill in the locked stations with the exact files, templates and scripts behind the channel.</p>
 <ul class="nb-next">${picks.map((l) => `<li><b>${LOCK} ${esc(l.id)} ${esc(l.title)}</b><span>${esc(l.teaser)}</span></li>`).join("")}</ul>
 <p>+${nPro - picks.length} more Pro lessons on the path above.</p>
-<div class="nb-actions"><a class="nb-btn is-pro" ${buy("monthly")}>Get Pro &middot; ${price.monthly}/mo</a><a class="nb-btn" ${buy("lifetime")}>Founding Lifetime &middot; ${price.lifetime}</a></div>
-${ready ? `<p class="nb-fine">Secure checkout by Gumroad. Tax added at checkout where it applies. <a href="${proPage}">Compare plans</a></p>` : `<form class="nb-form" action="${esc(C.waitlistAction)}" method="POST">
+<p>Get Pro joins The Members Room: the files for all ${nPro} expert lessons, a weekly update and a members chat.</p>
+<div class="nb-actions"><a class="nb-btn is-pro" ${buy()}>Get Pro &middot; ${price}/mo</a></div>
+${ready ? `<p class="nb-fine">Secure checkout by Gumroad. Tax added at checkout where it applies. <a href="${proPage}">See what's inside</a></p>` : `<form class="nb-form" action="${esc(C.waitlistAction)}" method="POST">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="nb-hp" aria-hidden="true">
 <input type="hidden" name="_subject" value="Pro waitlist signup">
 <input type="hidden" name="inquiry_type" value="pro-waitlist">
@@ -216,7 +217,7 @@ ${ready ? `<p class="nb-fine">Secure checkout by Gumroad. Tax added at checkout 
 <p class="nb-status" role="status"></p>
 <p class="nb-fine">Used only for course updates. <a href="/privacy">Privacy</a></p>
 </form>`}
-<p class="nb-fine">Run a community? <a href="/affiliates">Promote Khun Camp Pro and earn 30% per sale</a>.</p>
+<p class="nb-fine">Run a community? <a href="/affiliates">Promote The Members Room and earn 30% of each payment, minus your share of Gumroad's fees</a>.</p>
 <div class="nb-guide">${ava}<p class="nb-bubble"><b>Shawn</b>${esc(C.finishTip)}</p></div>
 <p class="nb-signoff">Standing by</p>
 </section>
@@ -241,9 +242,9 @@ ${rate(true)}
 <div class="nb-box is-pro-card">
 <p class="nb-kick">${LOCK} ${nPro} Pro lessons ahead</p>
 <h3>The exact files behind the channel</h3>
-<p>Role files, the work queue, the full video factory, the AI co-host kit and the offline AI reviewer.</p>
-<div class="nb-actions"><a class="nb-btn is-pro is-small" ${buy("monthly")}>Get Pro &middot; ${price.monthly}/mo</a><a class="nb-link" ${buy("lifetime")}>or ${price.lifetime} lifetime</a></div>
-<p class="nb-fine"><a class="nb-link" href="/affiliates">Earn 30% promoting Pro</a></p>
+<p>Role files, the work queue, the full video factory, the AI co-host kit and the offline AI reviewer. Plus a weekly update and a members chat, in The Members Room.</p>
+<div class="nb-actions"><a class="nb-btn is-pro is-small" ${buy()}>Get Pro &middot; ${price}/mo</a></div>
+<p class="nb-fine"><a class="nb-link" href="/affiliates">Affiliates earn 30% of each payment, minus your share of Gumroad's fees</a></p>
 </div>
 ${ad("Ad", "Ad slot")}
 </aside>

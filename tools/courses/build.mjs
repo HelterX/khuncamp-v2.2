@@ -22,32 +22,28 @@ const KIT = join(ROOT, "affiliates", "kit"); // promo images affiliates can down
 const NOINDEX = true; // set to false, and add the pages to sitemap.xml, when Shawn approves the launch
 const CSS_V = 5;
 const STATION_CSS_V = 5;
-const PRO_CSS_V = 3;
+const PRO_CSS_V = 4;
 const SHOW_AD_SLOTS = false; // AdSense is off until Shawn says yes; the slots stay in the page, hidden
 const EMAIL = "Shawn@getkhuncamp.com";
 
-// ---------- Pro checkout (Gumroad overlay) ----------
-// Paste Shawn's two product URLs here, then rebuild: this feeds both /courses and /pro.
-// Until both are real https links, Pro buttons lead to /pro and its waitlist, and gumroad.js is not loaded.
-const GUMROAD = {
-  monthly: "PRODUCT_URL_MONTHLY", // Khun Camp Pro, membership, monthly tier
-  lifetime: "PRODUCT_URL_LIFETIME", // Founding Lifetime, one-time, limited to 100
-};
+// ---------- The Members Room checkout (Gumroad overlay) ----------
+// One plan, monthly. This feeds both /courses and /pro. If the link is ever not a real https link,
+// the buy buttons lead to /pro and its waitlist, and gumroad.js is not loaded.
+const GUMROAD = "https://rdaexplorer2.gumroad.com/l/room"; // "Khun Camp: The Members Room", membership
 const PRO_PAGE = "/pro"; // /pro-waitlist redirects here (_redirects)
-const PRO_READY = Object.values(GUMROAD).every((u) => /^https:\/\/\S+$/.test(u));
+const PRO_READY = /^https:\/\/\S+$/.test(GUMROAD);
 const checkout = {
-  price: { monthly: "$19", lifetime: "$149" },
-  cap: 100,
+  price: "$19",
   ready: PRO_READY,
   page: PRO_PAGE,
-  // href for a buy button; fallback is where it goes before checkout opens.
+  // href for a buy button; fallback is where it goes if checkout is closed.
   // No data-gumroad-overlay-checkout and no ?wanted=true: gumroad.js then leaves the site instead of opening the overlay.
-  buy: (plan, fallback = PRO_PAGE) => `href="${PRO_READY ? esc(GUMROAD[plan]) : fallback}"`,
+  buy: (fallback = PRO_PAGE) => `href="${PRO_READY ? esc(GUMROAD) : fallback}"`,
 };
 
 // ---------- affiliates (Gumroad runs the program) ----------
 // Paste Gumroad's affiliate signup link here when Shawn sends it. Until it is a real https link,
-// the join buttons on /affiliates lead to /pro and a "Signups open soon" line shows.
+// the join buttons on /affiliates read "Signups open soon" and go nowhere.
 const AFFILIATE_SIGNUP_URL = "AFFILIATE_SIGNUP_URL";
 
 // The site's smooth scroll would move the page behind the open overlay instead of scrolling the overlay.
@@ -219,7 +215,7 @@ ${after}
         <div class="footer-editorial-right">
           <div>
             <p class="eyebrow" style="margin:0;">Navigate</p>
-            <ul>${li([["brands", "Brands"], ["events", "Events"], ["books", "Books"], ["founder", "About"], ["offer", "Content service"], ["proof", "Proof"], ["blog", "Blog"], ["courses", "Courses"], ["pro", "Khun Camp Pro"], ["affiliates", "Affiliates"], ["press", "Press kit"], ["contact", "Contact"]])}</ul>
+            <ul>${li([["brands", "Brands"], ["events", "Events"], ["books", "Books"], ["founder", "About"], ["offer", "Content service"], ["proof", "Proof"], ["blog", "Blog"], ["courses", "Courses"], ["pro", "The Members Room"], ["affiliates", "Affiliates"], ["press", "Press kit"], ["contact", "Contact"]])}</ul>
           </div>
           <div>
             <p class="eyebrow" style="margin:0;">Contact</p>
@@ -416,7 +412,7 @@ const pro = renderPro({ catalog, esc, checkout, waitlistAction: C.waitlistAction
 write(join(ROOT, "pro.html"), page({ path: "pro", ...pro, sheet: "/css/pro.css?v=" + PRO_CSS_V, scripts: formScript }));
 
 const sheet = "/css/pro.css?v=" + PRO_CSS_V;
-const aff = renderAffiliates({ catalog, esc, price: checkout.price, cap: checkout.cap, signupUrl: AFFILIATE_SIGNUP_URL, email: EMAIL });
+const aff = renderAffiliates({ catalog, esc, price: checkout.price, signupUrl: AFFILIATE_SIGNUP_URL, email: EMAIL });
 write(join(ROOT, "affiliates.html"), page({ path: "affiliates", ...aff, sheet, plain: true }));
 const images = readdirSync(KIT).filter((f) => f.endsWith(".png")).sort();
 write(join(ROOT, "affiliates", "kit.html"), page({ path: "affiliates/kit", ...renderKit({ files: images, esc }), sheet, plain: true }));
