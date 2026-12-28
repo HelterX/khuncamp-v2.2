@@ -30,7 +30,7 @@ body.nb-page {
   background-size: 32px 32px;
   overflow-x: clip; /* clip, not hidden: hidden would stop the progress rail sticking */
 }
-html:has(body.nb-page) { overflow-x: clip; }
+/* body only: an overflow rule on html too would unstick the header when the mobile menu locks scrolling */
 .nb-wrap, .nb-sticky, .nb-toast { font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
 .nb-wrap { color: var(--ink); }
 .nb-wrap a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }

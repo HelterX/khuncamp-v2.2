@@ -18,7 +18,7 @@ const OUT_FREE = join(ROOT, "courses", "free");
 
 const NOINDEX = true; // set to false, and add the pages to sitemap.xml, when Shawn approves the launch
 const CSS_V = 5;
-const STATION_CSS_V = 1;
+const STATION_CSS_V = 2;
 const SHOW_AD_SLOTS = false; // AdSense is off until Shawn says yes; the slots stay in the page, hidden
 const EMAIL = "Shawn@getkhuncamp.com";
 
