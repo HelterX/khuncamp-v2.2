@@ -117,6 +117,16 @@
       "title": "🌌 Aizen vs Yhwach AI Fan Film | 9 Models Went Crazy",
       "status": "scheduled",
       "availableFrom": "2026-12-29T17:00:00Z"
+    },
+    "0aXUsaeYGf0": {
+      "title": "🎬 Tokinada Bankai vs Shunsui AI Bleach | Reaction",
+      "status": "scheduled",
+      "availableFrom": "2026-12-28T00:00:00Z"
+    },
+    "Xx9gZ3_1H94": {
+      "title": "😂 Akatsuki vs Espada AI Battle Is SLOP | Reaction",
+      "status": "scheduled",
+      "availableFrom": "2026-12-29T00:00:00Z"
     }
   },
   "modules": [
@@ -609,8 +619,11 @@
           "tier": "free",
           "title": "Spotting AI slop",
           "outcome": "Call out melted faces, floaty motion and no story.",
-          "videoIds": [],
-          "videoStatus": "pending",
+          "videoIds": [
+            "0aXUsaeYGf0",
+            "Xx9gZ3_1H94"
+          ],
+          "videoStatus": "scheduled",
           "resources": []
         },
         {
