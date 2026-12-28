@@ -6,19 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>Join the Waitlist | Khun Camp</title>
-  <meta name="description" content="Leave your name and email to hear when new lessons are up." />
+  <meta name="description" content="Leave your email to hear when new lessons are up." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="KhunShawn" />
   <meta property="og:url" content="https://khuncamp.com/build" />
   <link rel="canonical" href="https://khuncamp.com/build">
   <meta property="og:title" content="Join the Waitlist | Khun Camp" />
-  <meta property="og:description" content="Leave your name and email to hear when new lessons are up." />
+  <meta property="og:description" content="Leave your email to hear when new lessons are up." />
   <meta property="og:image" content="https://khuncamp.com/images/og-khunshawn.png" />
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/chakra-petch-700.woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css?v=194">
-  <link rel="stylesheet" href="/css/courses.css?v=3">
+  <link rel="stylesheet" href="/css/courses.css?v=4">
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
@@ -43,16 +43,16 @@
     <div class="cr cr-narrow">
       <p class="cr-kick">Free courses</p>
       <h1>Join the waitlist</h1>
-      <p class="cr-lede">Leave your name and email to hear when new lessons are up.</p>
+      <p class="cr-lede">Leave your email to hear when new lessons are up.</p>
       <form class="cr-form" action="https://formspree.io/f/xbgrqqbr" method="POST">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="cr-hp" aria-hidden="true">
         <input type="hidden" name="_subject" value="Course waitlist signup">
         <input type="hidden" name="inquiry_type" value="course-waitlist">
-        <label for="w-name">Your name</label>
-        <input type="text" id="w-name" name="name" required autocomplete="name">
-        <label for="w-email">Email address</label>
-        <input type="email" id="w-email" name="email" required autocomplete="email">
-        <button type="submit" class="cr-btn">Join the waitlist</button>
+        <label class="cr-sr" for="e-course-waitlist">Email address</label>
+        <div class="cr-row">
+          <input type="email" id="e-course-waitlist" name="email" placeholder="you@email.com" required autocomplete="email">
+          <button type="submit" class="cr-btn">Join the waitlist</button>
+        </div>
         <p class="cr-status" role="status"></p>
       </form>
       <p class="cr-note">We only use your email for course updates. Ask any time and we will remove it. <a href="/privacy">Privacy</a></p>
@@ -98,8 +98,7 @@
   <script src="/js/tracking.js?v=5"></script>
   <!-- Must stay above main.js: it handles the submit here, so visitors are not sent to the inquiry thank-you page. -->
   <script>
-    (function () {
-      var f = document.querySelector(".cr-form");
+    [].forEach.call(document.querySelectorAll(".cr-form"), function (f) {
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         var btn = f.querySelector("button");
@@ -111,11 +110,13 @@
           .then(function (r) {
             if (!r.ok && r.type !== "opaqueredirect") throw new Error("not accepted");
             status.textContent = "You're on the list.";
+            // its own event, so signups are not mixed into brand inquiry leads
+            if (window.KC) window.KC.track({ ga: "waitlist_signup", meta: "WaitlistSignup" }, { list: data.get("inquiry_type") });
             fetch("/api/lead-notify", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
-                name: data.get("name"), email: data.get("email"),
+                email: data.get("email"),
                 inquiry_type: data.get("inquiry_type"), source: window.location.pathname,
                 utm_source: data.get("utm_source"), utm_medium: data.get("utm_medium"),
                 utm_campaign: data.get("utm_campaign"), utm_content: data.get("utm_content")
@@ -130,7 +131,7 @@
             status.textContent = "That did not send. Please try again, or email Shawn@getkhuncamp.com.";
           });
       });
-    })();
+    });
   </script>
   <script src="/js/main.js?v=22"></script>
 </body>

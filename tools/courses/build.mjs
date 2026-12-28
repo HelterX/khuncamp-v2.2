@@ -16,7 +16,8 @@ const FREE = join(HERE, "free");
 const OUT_FREE = join(ROOT, "courses", "free");
 
 const NOINDEX = true; // set to false, and add the pages to sitemap.xml, when Shawn approves the launch
-const CSS_V = 3;
+const CSS_V = 4;
+const SHOW_AD_SLOTS = false; // AdSense is off until Shawn says yes; the slots stay in the page, hidden
 const EMAIL = "Shawn@getkhuncamp.com";
 
 const slug = (path) => path.split("/").pop().replace(/\.md$/, "");
@@ -180,128 +181,25 @@ ${scripts}  <script src="/js/main.js?v=22"></script>
 `;
 }
 
-// ---------- /courses ----------
-function coursesPage(catalog, ok) {
-  const proHref = catalog.tiers.pro.href;
-  const freeHref = (r) => {
-    if (!/^(prompts|pipelines)\/free\//.test(r.path) || !existsSync(join(FREE, r.path.split("/").pop()))) throw new Error("not a free file: " + r.path);
-    return "/courses/free/" + slug(r.path);
-  };
-  const resources = (list) => (list.length ? `<ul class="cr-res">${list.map((r) => `<li><a href="${freeHref(r)}">${esc(r.label)}</a></li>`).join("")}</ul>` : "");
-  const frame = (id, title) => `<div class="cr-player"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
-  const ad = (label) => `<div class="cr-ad" aria-label="Advertisement slot">${label}</div>`;
+// ---------- email capture (no payment, checkout or account) ----------
+const PRO = { type: "pro-waitlist", subject: "Pro waitlist signup", button: "Join the Pro waitlist" };
+const COURSE = { type: "course-waitlist", subject: "Course waitlist signup", button: "Join the waitlist" };
 
-  const lessons = catalog.modules.flatMap((m) => m.lessons);
-  const pro = lessons.filter((l) => l.tier === "pro").length;
-  const free = lessons.length - pro;
-
-  const lesson = (l) => {
-    if (l.tier === "pro") {
-      if (l.videoIds || l.resources) throw new Error("Pro lesson " + l.id + " carries private data; re-run with --import");
-      return `<article class="cr-lesson is-pro">
-              <p class="cr-kick">&#128274; Pro &middot; Lesson ${esc(l.id)}</p>
-              <h3>${esc(l.title)}</h3>
-              <p class="cr-teaser">${esc(l.outcome)} ${esc(l.teaser)}</p>
-              <a class="cr-btn is-pro" href="${proHref}">Get Pro</a>
-            </article>`;
-    }
-    const ids = l.videoIds.filter((id) => ok.has(id));
-    const waiting = l.videoIds.length - ids.length;
-    const note = !ids.length
-      ? l.videoStatus === "flagship chapter" ? "Covered in the flagship lesson above" : "Video coming soon"
-      : waiting ? `+${waiting} more video${waiting > 1 ? "s" : ""} coming soon` : "";
-    return `<article class="cr-lesson">
-              <p class="cr-kick">Free &middot; Lesson ${esc(l.id)}</p>
-              <h3>${esc(l.title)}</h3>
-              <p>${esc(l.outcome)}</p>
-              ${ids.map((id) => frame(id, catalog.videos[id].title)).join("\n              ")}
-              ${note ? `<p class="cr-soon">${note}</p>` : ""}
-              ${resources(l.resources)}
-            </article>`;
-  };
-
-  const modules = catalog.modules.map((m, i) => `
-          <section class="cr-module" id="module-${m.number}" aria-labelledby="h-module-${m.number}">
-            <p class="cr-kick">Module ${m.number}</p>
-            <h2 id="h-module-${m.number}">${esc(m.title)}</h2>
-            <p class="cr-blurb">${esc(m.blurb)}</p>
-            ${m.lessons.map(lesson).join("\n            ")}
-          </section>${i === 4 ? "\n          " + ad("Ad placeholder: in feed") : ""}`).join("");
-
-  const f = catalog.flagship;
-  const fid = (f.videoIds || []).find((id) => ok.has(id));
-  const tools = [
-    ["Wispr Flow", "Voice-to-prompt dictation", "https://wisprflow.ai/"],
-    ["Claude / Claude Code", "AI agent builder", "https://claude.ai/"],
-    ["T3 Code", "Free open-source multi-agent harness", "https://github.com/pingdotgg/t3code"],
-    ["OBS Studio", "Free screen and multi-track audio capture", "https://obsproject.com/"],
-    ["FFmpeg + NVENC", "Free 4K60 rendering", "https://ffmpeg.org/"],
-    ["faster-whisper", "Local word-timestamp transcription", "https://github.com/SYSTRAN/faster-whisper"],
-  ];
-
-  const main = `    <div class="cr cr-wide">
-      <header>
-        <p class="cr-badges"><span class="cr-badge">${free} free lessons</span><span class="cr-badge is-pro">${pro} Pro lessons</span></p>
-        <h1>${esc(catalog.title)}</h1>
-        <p class="cr-lede">Learn how one creator runs a team of AI agents, from beginner prompts to a full video pipeline, with a human approving every step. Free lessons cover the ideas and starter prompts. Pro holds the full pipelines that built the channel.</p>
-        <div class="cr-actions">
-          <a class="cr-btn" href="#flagship">Start free</a>
-          <a class="cr-btn is-pro" href="${proHref}">Get Pro</a>
+const emailForm = ({ type, subject, button }) => `<form class="cr-form" action="https://formspree.io/f/xbgrqqbr" method="POST">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="cr-hp" aria-hidden="true">
+        <input type="hidden" name="_subject" value="${subject}">
+        <input type="hidden" name="inquiry_type" value="${type}">
+        <label class="cr-sr" for="e-${type}">Email address</label>
+        <div class="cr-row">
+          <input type="email" id="e-${type}" name="email" placeholder="you@email.com" required autocomplete="email">
+          <button type="submit" class="cr-btn${type === PRO.type ? " is-pro" : ""}">${button}</button>
         </div>
-      </header>
+        <p class="cr-status" role="status"></p>
+      </form>`;
 
-      ${ad("Ad placeholder: top")}
-
-      <div class="cr-grid">
-        <div>
-          <section class="cr-flag" id="flagship" aria-labelledby="h-flagship">
-            <p class="cr-kick">Flagship lesson &middot; ${esc(f.duration)} &middot; Free</p>
-            <h2 id="h-flagship">${esc(f.title)}</h2>
-            <p>${esc(f.outcome)}</p>
-            ${fid ? frame(fid, f.title) : `<div class="cr-player is-empty"><p>Video coming soon on ${esc(f.channel)}.<br><a href="/build">Join the waitlist</a></p></div>`}
-            <ul class="cr-chapters">${f.chapters.map((c) => `<li><span>${esc(c.t)}</span>${esc(c.label)}</li>`).join("")}</ul>
-            ${resources(f.resources || [])}
-          </section>
-${modules}
-        </div>
-
-        <aside class="cr-side">
-          <div class="cr-card is-pro">
-            <p class="cr-kick">Pro</p>
-            <h3>The full pipelines</h3>
-            <p>The video factory kit, the full prompt library, the agent crew setup, the thumbnail, title and upload systems, the thermal guard and the offline local AI setup, with templates and scripts.</p>
-            <a class="cr-btn is-pro" href="${proHref}">Get Pro</a>
-          </div>
-          <div class="cr-card">
-            <p class="cr-kick">Done-For-You</p>
-            <h3>Want us to build yours?</h3>
-            <p>Khun Camp sets up AI content teams for creators and small businesses. Async, email only.</p>
-            <a class="cr-btn" href="mailto:${EMAIL}?subject=AI%20Automation%20Setup%20Inquiry">Email us</a>
-          </div>
-          <div class="cr-card">
-            <p class="cr-kick">Core stack</p>
-            <h3>Tools shown in lessons</h3>
-            <ul class="cr-tools">${tools.map(([n, d, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n}</a>${d}</li>`).join("")}</ul>
-            <p class="cr-note">Some tool links on this site may be affiliate links at no extra cost to you. Free lessons stay free.</p>
-          </div>
-          ${ad("Ad placeholder: sidebar")}
-        </aside>
-      </div>
-    </div>`;
-
-  return { free, pro, html: page({
-    path: "courses",
-    title: "AI Automations Courses | Khun Camp",
-    description: "Learn how one creator runs a multi-agent AI content pipeline, from your first prompt to a full video factory. Free lessons, plus a Pro library of the full pipelines.",
-    main,
-  }) };
-}
-
-// ---------- waitlist pages (email capture only: no payment, checkout or account) ----------
-const waitlistScript = `  <!-- Must stay above main.js: it handles the submit here, so visitors are not sent to the inquiry thank-you page. -->
+const formScript = `  <!-- Must stay above main.js: it handles the submit here, so visitors are not sent to the inquiry thank-you page. -->
   <script>
-    (function () {
-      var f = document.querySelector(".cr-form");
+    [].forEach.call(document.querySelectorAll(".cr-form"), function (f) {
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         var btn = f.querySelector("button");
@@ -313,11 +211,13 @@ const waitlistScript = `  <!-- Must stay above main.js: it handles the submit he
           .then(function (r) {
             if (!r.ok && r.type !== "opaqueredirect") throw new Error("not accepted");
             status.textContent = "You're on the list.";
+            // its own event, so signups are not mixed into brand inquiry leads
+            if (window.KC) window.KC.track({ ga: "waitlist_signup", meta: "WaitlistSignup" }, { list: data.get("inquiry_type") });
             fetch("/api/lead-notify", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
-                name: data.get("name"), email: data.get("email"),
+                email: data.get("email"),
                 inquiry_type: data.get("inquiry_type"), source: window.location.pathname,
                 utm_source: data.get("utm_source"), utm_medium: data.get("utm_medium"),
                 utm_campaign: data.get("utm_campaign"), utm_content: data.get("utm_content")
@@ -332,30 +232,218 @@ const waitlistScript = `  <!-- Must stay above main.js: it handles the submit he
             status.textContent = "That did not send. Please try again, or email ${EMAIL}.";
           });
       });
+    });
+  </script>
+`;
+
+// Sticky signup bar: shown once the hero is gone, hidden while a signup form or the footer is on screen.
+const stickyScript = `  <script>
+    (function () {
+      var bar = document.querySelector(".cr-sticky");
+      if (!bar || !window.IntersectionObserver) return;
+      var seen = [];
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (x) {
+          var i = seen.indexOf(x.target);
+          if (x.isIntersecting && i < 0) seen.push(x.target);
+          if (!x.isIntersecting && i > -1) seen.splice(i, 1);
+        });
+        bar.classList.toggle("is-on", !seen.length);
+      });
+      [".cr-hero", ".cr-capture", ".footer"].forEach(function (s) {
+        var el = document.querySelector(s);
+        if (el) io.observe(el);
+      });
     })();
   </script>
 `;
 
-function waitlistPage({ path, kicker, heading, lede, button, type, subject, title }) {
+// ---------- /courses ----------
+function subscriberProof() {
+  try {
+    const n = JSON.parse(readFileSync(join(ROOT, "data", "stats.json"), "utf8")).channels.khunshawn.subscribers_total;
+    return n >= 10000 ? [`${Math.floor(n / 10000) * 10}K+`, "subscribers"] : null;
+  } catch {
+    return null;
+  }
+}
+
+function coursesPage(catalog, ok) {
+  const proHref = catalog.tiers.pro.href;
+  const freeHref = (r) => {
+    if (!/^(prompts|pipelines)\/free\//.test(r.path) || !existsSync(join(FREE, r.path.split("/").pop()))) throw new Error("not a free file: " + r.path);
+    return "/courses/free/" + slug(r.path);
+  };
+  const resources = (list) => (list.length ? `<ul class="cr-res">${list.map((r) => `<li><a href="${freeHref(r)}">${esc(r.label)}</a></li>`).join("")}</ul>` : "");
+  const frame = (id, title) => `<div class="cr-player"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+  const ad = (label) => `<div class="cr-ad" aria-label="Advertisement slot"${SHOW_AD_SLOTS ? "" : " hidden"}>${label}</div>`;
+
+  const lessons = catalog.modules.flatMap((m) => m.lessons);
+  const pro = lessons.filter((l) => l.tier === "pro").length;
+  const free = lessons.length - pro;
+  const freeFiles = readdirSync(FREE).filter((f) => f.endsWith(".md")).length;
+  const f = catalog.flagship;
+  const starter = f.resources?.[0] ? freeHref(f.resources[0]) : "#curriculum";
+  const fid = (f.videoIds || []).find((id) => ok.has(id));
+
+  const lesson = (l) => {
+    if (l.tier === "pro") {
+      if (l.videoIds || l.resources) throw new Error("Pro lesson " + l.id + " carries private data; re-run with --import");
+      return `<article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson ${esc(l.id)}</p>
+              <h3>${esc(l.title)}</h3>
+              <p class="cr-teaser">${esc(l.outcome)} ${esc(l.teaser)}</p>
+              <a class="cr-link" href="${proHref}">Get Pro &rarr;</a>
+            </article>`;
+    }
+    const ids = l.videoIds.filter((id) => ok.has(id));
+    const waiting = l.videoIds.length - ids.length;
+    const note = !ids.length
+      ? l.videoStatus === "flagship chapter" ? "Covered in the flagship lesson" : "Video coming soon"
+      : waiting ? `+${waiting} more video${waiting > 1 ? "s" : ""} coming soon` : "";
+    return `<article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson ${esc(l.id)}</p>
+              <h3>${esc(l.title)}</h3>
+              <p>${esc(l.outcome)}</p>
+              ${ids.map((id) => frame(id, catalog.videos[id].title)).join("\n              ")}
+              ${note ? `<p class="cr-soon">${note}</p>` : ""}
+              ${resources(l.resources)}
+            </article>`;
+  };
+
+  const modules = catalog.modules.map((m, i) => {
+    const p = m.lessons.filter((l) => l.tier === "pro").length;
+    const fr = m.lessons.length - p;
+    const count = [fr ? `${fr} free lesson${fr > 1 ? "s" : ""}` : "", p ? `${p} Pro` : ""].filter(Boolean).join(" &middot; ");
+    return `
+        <details class="cr-module" id="module-${m.number}"${i === 0 ? " open" : ""}>
+          <summary><span class="cr-num">${m.number}</span><span><b>${esc(m.title)}</b><small>${count}</small></span></summary>
+          <div class="cr-body">
+            <p class="cr-blurb">${esc(m.blurb)}</p>
+            ${m.lessons.map(lesson).join("\n            ")}
+          </div>
+        </details>${i === 4 ? "\n        " + ad("Ad placeholder: in feed") : ""}`;
+  }).join("");
+
+  const proof = [subscriberProof(), [catalog.modules.length, "modules"], [free, "free lessons"], [freeFiles, "copy-ready files"]].filter(Boolean);
+  const chapters = `<ul class="cr-chapters">${f.chapters.map((c) => `<li><span>${esc(c.t)}</span>${esc(c.label)}</li>`).join("")}</ul>`;
+  const faq = [
+    ["Is the free part really free?", "Yes. The free lessons, prompts and checklists open without an account, an email or a card."],
+    ["When does Pro open, and what will it cost?", "There is no date or price yet. Join the Pro waitlist and you will hear first."],
+    ["Are all the lesson videos up?", "Not yet. They are added as they are recorded, and most free lessons without a video already have a prompt or checklist you can use today."],
+    ["Can you set this up for me?", `Yes. Khun Camp sets up AI content teams for creators and small businesses, async and by email. <a href="mailto:${EMAIL}?subject=AI%20Automation%20Setup%20Inquiry">Email us</a>.`],
+  ];
+  const tools = [
+    ["Wispr Flow", "Voice-to-prompt dictation", "https://wisprflow.ai/"],
+    ["Claude / Claude Code", "AI agent builder", "https://claude.ai/"],
+    ["T3 Code", "Free open-source multi-agent harness", "https://github.com/pingdotgg/t3code"],
+    ["OBS Studio", "Free screen and multi-track audio capture", "https://obsproject.com/"],
+    ["FFmpeg + NVENC", "Free 4K60 rendering", "https://ffmpeg.org/"],
+    ["faster-whisper", "Local word-timestamp transcription", "https://github.com/SYSTRAN/faster-whisper"],
+  ];
+
+  const main = `    <div class="cr cr-land">
+      <header class="cr-hero">
+        <p class="cr-kick">${esc(catalog.title)}</p>
+        <h1>Build an AI team for your videos</h1>
+        <p class="cr-lede">${free} free lessons, from your first prompt to a full video pipeline. You approve every step.</p>
+        <div class="cr-actions">
+          <a class="cr-btn" href="${starter}">Get the free starter prompt</a>
+          <a class="cr-btn is-outline" href="#curriculum">See all ${lessons.length} lessons</a>
+        </div>
+        <p class="cr-fine">Free lessons need no account or email.</p>
+      </header>
+
+      <ul class="cr-proof">${proof.map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join("")}</ul>
+
+      ${ad("Ad placeholder: top")}
+
+      <section class="cr-sec" id="flagship" aria-labelledby="h-flagship">
+        <p class="cr-kick">Flagship lesson &middot; ${esc(f.duration)} &middot; ${fid ? "Free" : "Video coming soon on " + esc(f.channel)}</p>
+        <h2 id="h-flagship">${esc(f.title)}</h2>
+        <p>${esc(f.outcome)}</p>
+        ${fid ? frame(fid, f.title) : ""}
+        ${chapters}
+        <div class="cr-actions">
+          <a class="cr-btn" href="${starter}">Start with the first prompt</a>
+          ${fid ? "" : '<a class="cr-btn is-outline" href="/build">Tell me when the video is up</a>'}
+        </div>
+        ${resources(f.resources || [])}
+      </section>
+
+      <section class="cr-sec" id="curriculum" aria-labelledby="h-curriculum">
+        <p class="cr-kick">The curriculum</p>
+        <h2 id="h-curriculum">${catalog.modules.length} modules, ${lessons.length} lessons</h2>
+        <p class="cr-blurb">${free} free and ${pro} Pro. Open a module to see its lessons.</p>${modules}
+      </section>
+
+      <section class="cr-capture" aria-labelledby="h-capture">
+        <h2 id="h-capture">Want the full pipelines?</h2>
+        <p>Pro is not open yet. Leave your email and hear about it first. No payment.</p>
+        ${emailForm(PRO)}
+        <p class="cr-fine">Used only for course updates. <a href="/privacy">Privacy</a></p>
+      </section>
+
+      <section class="cr-sec cr-two" aria-label="Free and Pro">
+        <div class="cr-card">
+          <h3>Free</h3>
+          <ul><li>Concepts and rules</li><li>Starter prompts</li><li>Short checklists</li><li>AI video case studies</li></ul>
+          <a class="cr-link" href="#curriculum">Start learning &rarr;</a>
+        </div>
+        <div class="cr-card is-pro">
+          <h3>Pro</h3>
+          <ul><li>Full step-by-step pipelines</li><li>Full prompt library</li><li>Agent crew role files</li><li>Templates and scripts</li></ul>
+          <a class="cr-link" href="${proHref}">Get Pro &rarr;</a>
+        </div>
+      </section>
+
+      <section class="cr-sec" aria-labelledby="h-faq">
+        <h2 id="h-faq">Questions</h2>
+        ${faq.map(([q, a]) => `<details class="cr-faq"><summary>${q}</summary><p>${a}</p></details>`).join("\n        ")}
+      </section>
+
+      <section class="cr-sec cr-two" aria-label="Setup service and tools">
+        <div class="cr-card">
+          <p class="cr-kick">Done-For-You</p>
+          <h3>Want us to build yours?</h3>
+          <p>Khun Camp sets up AI content teams for creators and small businesses. Async, email only.</p>
+          <a class="cr-btn" href="mailto:${EMAIL}?subject=AI%20Automation%20Setup%20Inquiry">Email us</a>
+        </div>
+        <div class="cr-card">
+          <p class="cr-kick">Core stack</p>
+          <h3>Tools shown in lessons</h3>
+          <ul class="cr-tools">${tools.map(([n, d, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n}</a>${d}</li>`).join("")}</ul>
+          <p class="cr-fine">Some tool links on this site may be affiliate links at no extra cost to you. Free lessons stay free.</p>
+        </div>
+      </section>
+
+      ${ad("Ad placeholder: bottom")}
+    </div>
+    <div class="cr-sticky">
+      <a class="cr-btn is-outline" href="${starter}">Free prompt</a>
+      <a class="cr-btn" href="${proHref}">Join Pro waitlist</a>
+    </div>`;
+
+  return { free, pro, html: page({
+    path: "courses",
+    title: "AI Automations Courses | Khun Camp",
+    description: "Learn how one creator runs a multi-agent AI content pipeline, from your first prompt to a full video factory. Free lessons, plus a Pro library of the full pipelines.",
+    main,
+    scripts: formScript + stickyScript,
+  }) };
+}
+
+// ---------- waitlist pages ----------
+function waitlistPage({ path, kicker, heading, lede, list, title }) {
   const main = `    <div class="cr cr-narrow">
       <p class="cr-kick">${kicker}</p>
       <h1>${heading}</h1>
       <p class="cr-lede">${lede}</p>
-      <form class="cr-form" action="https://formspree.io/f/xbgrqqbr" method="POST">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="cr-hp" aria-hidden="true">
-        <input type="hidden" name="_subject" value="${subject}">
-        <input type="hidden" name="inquiry_type" value="${type}">
-        <label for="w-name">Your name</label>
-        <input type="text" id="w-name" name="name" required autocomplete="name">
-        <label for="w-email">Email address</label>
-        <input type="email" id="w-email" name="email" required autocomplete="email">
-        <button type="submit" class="cr-btn">${button}</button>
-        <p class="cr-status" role="status"></p>
-      </form>
+      ${emailForm(list)}
       <p class="cr-note">We only use your email for course updates. Ask any time and we will remove it. <a href="/privacy">Privacy</a></p>
       <p class="cr-note"><a href="/courses">&larr; Back to courses</a></p>
     </div>`;
-  return page({ path, title, description: lede, main, scripts: waitlistScript });
+  return page({ path, title, description: lede, main, scripts: formScript });
 }
 
 // ---------- free resource pages (a small markdown subset: what the pack uses) ----------
@@ -439,13 +527,11 @@ write(join(ROOT, "courses.html"), courses.html);
 
 write(join(ROOT, "build.html"), waitlistPage({
   path: "build", title: "Join the Waitlist | Khun Camp", kicker: "Free courses", heading: "Join the waitlist",
-  lede: "Leave your name and email to hear when new lessons are up.", button: "Join the waitlist",
-  type: "course-waitlist", subject: "Course waitlist signup",
+  lede: "Leave your email to hear when new lessons are up.", list: COURSE,
 }));
 write(join(ROOT, "pro-waitlist.html"), waitlistPage({
   path: "pro-waitlist", title: "Pro Waitlist | Khun Camp", kicker: "Pro", heading: "Join the Pro waitlist",
-  lede: "Leave your name and email to hear when Pro opens. No payment and no account.", button: "Join the Pro waitlist",
-  type: "pro-waitlist", subject: "Pro waitlist signup",
+  lede: "Leave your email to hear when Pro opens. No payment and no account.", list: PRO,
 }));
 
 rmSync(OUT_FREE, { recursive: true, force: true });
