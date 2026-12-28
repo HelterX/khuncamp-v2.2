@@ -450,3 +450,4 @@ main.nb-wrap .nb-level h2, main.nb-wrap .nb-finish h2 { font-family: var(--f-sla
 .nb-wrap p a, .nb-wrap .nb-tools a { text-decoration: underline; }
 .nb-wrap a.nb-yt { color: #fff; }
 body:has(.kc-consent) .nb-sticky { display: none; }
+.nb-wrap .nb-rail .is-pro-card a.nb-link { color: #fff; }

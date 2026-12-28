@@ -1,14 +1,15 @@
-// Builds /courses, the free resource pages and the two waitlist pages from tools/courses/catalog.json.
+// Builds /courses, /pro, the free resource pages and the course waitlist page from tools/courses/catalog.json.
 //
 //   node tools/courses/build.mjs                          rebuild the pages
 //   node tools/courses/build.mjs --import "<pack folder>" take a new pack from Shawn, then rebuild
 //
-// This repo is PUBLIC. --import keeps only what the page shows: no Pro file names, paths or Pro video IDs,
+// This repo is PUBLIC. --import keeps only what the page shows: no Pro file names, paths or Pro video IDs (Gumroad delivers the Pro files),
 // and only the free prompt and pipeline files. Never copy the full catalog.json or a pro/ folder in here.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderCourses } from "./courses-page.mjs";
+import { renderPro } from "./pro-page.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
@@ -18,9 +19,28 @@ const OUT_FREE = join(ROOT, "courses", "free");
 
 const NOINDEX = true; // set to false, and add the pages to sitemap.xml, when Shawn approves the launch
 const CSS_V = 5;
-const STATION_CSS_V = 2;
+const STATION_CSS_V = 3;
+const PRO_CSS_V = 1;
 const SHOW_AD_SLOTS = false; // AdSense is off until Shawn says yes; the slots stay in the page, hidden
 const EMAIL = "Shawn@getkhuncamp.com";
+
+// ---------- Pro checkout (Gumroad overlay) ----------
+// Paste Shawn's two product URLs here, then rebuild: this feeds both /courses and /pro.
+// Until both are real https links, Pro buttons lead to /pro and its waitlist, and gumroad.js is not loaded.
+const GUMROAD = {
+  monthly: "PRODUCT_URL_MONTHLY", // Khun Camp Pro, membership, monthly tier
+  lifetime: "PRODUCT_URL_LIFETIME", // Founding Lifetime, one-time, limited to 100
+};
+const PRO_PAGE = "/pro"; // /pro-waitlist redirects here (_redirects)
+const PRO_READY = Object.values(GUMROAD).every((u) => /^https:\/\/\S+$/.test(u));
+const checkout = {
+  price: { monthly: "$19", lifetime: "$149" },
+  cap: 100,
+  ready: PRO_READY,
+  page: PRO_PAGE,
+  // link attributes for a buy button; fallback is where it goes before checkout opens
+  buy: (plan, fallback = PRO_PAGE) => (PRO_READY ? `href="${esc(GUMROAD[plan])}" data-gumroad-overlay-checkout="true"` : `href="${fallback}"`),
+};
 
 const slug = (path) => path.split("/").pop().replace(/\.md$/, "");
 const write = (path, text) => writeFileSync(path, text.replace(/\r\n/g, "\n"));
@@ -40,6 +60,7 @@ function importPack(pack) {
     }),
   }));
   const videos = Object.fromEntries(Object.entries(full.videos).filter(([id]) => used.has(id)));
+  if (full.tiers?.pro) full.tiers.pro.href = PRO_PAGE;
   const out = { version: full.version, title: full.title, tiers: full.tiers, tierLabels: full.tierLabels, flagship: full.flagship, videos, modules };
   write(CATALOG, JSON.stringify(out, null, 2) + "\n");
 
@@ -102,8 +123,8 @@ const social = [
 const links = [["brands", "Brands"], ["events", "Events"], ["books", "Books"], ["courses", "Courses"], ["founder", "About"]];
 const li = (list) => list.map(([h, t]) => `<li><a href="/${h}">${t}</a></li>`).join("");
 
-// station: the /courses design (its own stylesheet and fonts, nav not floating over the page)
-function page({ path, title, description, main, scripts = "", station = false, mainAttrs = "", after = "" }) {
+// sheet: a "Station Khun" design page (own stylesheet and fonts, nav not floating over the page)
+function page({ path, title, description, main, scripts = "", sheet = "", mainAttrs = "", after = "" }) {
   return `<!doctype html>
 <!-- Built by tools/courses/build.mjs. Edit the builder or the catalog, not this file. -->
 <html lang="en">
@@ -123,19 +144,19 @@ ${NOINDEX ? '  <meta name="robots" content="noindex" />\n' : ""}  <title>${esc(t
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/chakra-petch-700.woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css?v=194">
-${station
+${sheet
     ? `  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/station.css?v=${STATION_CSS_V}">`
+  <link rel="stylesheet" href="${sheet}">`
     : `  <link rel="stylesheet" href="/css/courses.css?v=${CSS_V}">`}
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-</head>
-<body class="${station ? "nb-page" : "theme-dark-warm"}">
+${sheet && PRO_READY ? '  <script src="https://gumroad.com/js/gumroad.js"></script>\n' : ""}</head>
+<body class="${sheet ? "nb-page" : "theme-dark-warm"}">
 
-  <header class="nav ${station ? "theme-dark-warm" : "nav--overlay"}">
+  <header class="nav ${sheet ? "theme-dark-warm" : "nav--overlay"}">
     <div class="nav-inner">
       <a href="/" class="brand"><span class="brand-name">KHUN<b>SHAWN</b></span></a>
       <ul class="nav-links nav-desktop">${li(links)}<li><a href="/brands?src=nav#inquire" class="btn btn-primary">Work with me</a></li></ul>
@@ -193,7 +214,6 @@ ${scripts}  <script src="/js/main.js?v=22"></script>
 }
 
 // ---------- email capture (no payment, checkout or account) ----------
-const PRO = { type: "pro-waitlist", subject: "Pro waitlist signup", button: "Join the Pro waitlist" };
 const COURSE = { type: "course-waitlist", subject: "Course waitlist signup", button: "Join the waitlist" };
 
 const emailForm = ({ type, subject, button }) => `<form class="cr-form" action="https://formspree.io/f/xbgrqqbr" method="POST">
@@ -203,18 +223,18 @@ const emailForm = ({ type, subject, button }) => `<form class="cr-form" action="
         <label class="cr-sr" for="e-${type}">Email address</label>
         <div class="cr-row">
           <input type="email" id="e-${type}" name="email" placeholder="you@email.com" required autocomplete="email">
-          <button type="submit" class="cr-btn${type === PRO.type ? " is-pro" : ""}">${button}</button>
+          <button type="submit" class="cr-btn">${button}</button>
         </div>
         <p class="cr-status" role="status"></p>
       </form>`;
 
 const formScript = `  <!-- Must stay above main.js: it handles the submit here, so visitors are not sent to the inquiry thank-you page. -->
   <script>
-    [].forEach.call(document.querySelectorAll(".cr-form"), function (f) {
+    [].forEach.call(document.querySelectorAll(".cr-form, .nb-form"), function (f) {
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         var btn = f.querySelector("button");
-        var status = f.querySelector(".cr-status");
+        var status = f.querySelector(".cr-status, .nb-status");
         var data = new FormData(f);
         btn.disabled = true;
         status.textContent = "Sending...";
@@ -254,13 +274,13 @@ function coursesPage(catalog, ok) {
     return "/courses/free/" + slug(r.path);
   };
   const C = JSON.parse(readFileSync(join(HERE, "content.json"), "utf8"));
-  const r = renderCourses({ catalog, ok, C, esc, freeHref, showAds: SHOW_AD_SLOTS, email: EMAIL });
+  const r = renderCourses({ catalog, ok, C, esc, freeHref, showAds: SHOW_AD_SLOTS, email: EMAIL, checkout });
   const scripts = `  <!-- Must stay above main.js: it handles the signup submit here, so visitors are not sent to the inquiry thank-you page. -->
   <script>
 ${readFileSync(join(HERE, "station.js"), "utf8").replace(/\r\n/g, "\n").trimEnd()}
   </script>
 `;
-  return { free: r.free, pro: r.pro, html: page({ path: "courses", title: r.title, description: r.description, main: r.main, mainAttrs: r.mainAttrs, after: r.after, station: true, scripts }) };
+  return { free: r.free, pro: r.pro, html: page({ path: "courses", title: r.title, description: r.description, main: r.main, mainAttrs: r.mainAttrs, after: r.after, sheet: "/css/station.css?v=" + STATION_CSS_V, scripts }) };
 }
 
 // ---------- waitlist pages ----------
@@ -360,10 +380,9 @@ write(join(ROOT, "build.html"), waitlistPage({
   path: "build", title: "Join the Waitlist | Khun Camp", kicker: TIER, heading: "Join the waitlist",
   lede: "Leave your email to hear when new lessons are up.", list: COURSE,
 }));
-write(join(ROOT, "pro-waitlist.html"), waitlistPage({
-  path: "pro-waitlist", title: "Pro Waitlist | Khun Camp", kicker: "Pro", heading: "Join the Pro waitlist",
-  lede: "Leave your email to hear when Pro opens. No payment and no account.", list: PRO,
-}));
+const C = JSON.parse(readFileSync(join(HERE, "content.json"), "utf8"));
+const pro = renderPro({ catalog, esc, checkout, waitlistAction: C.waitlistAction, email: EMAIL });
+write(join(ROOT, "pro.html"), page({ path: "pro", ...pro, sheet: "/css/pro.css?v=" + PRO_CSS_V, scripts: formScript }));
 
 rmSync(OUT_FREE, { recursive: true, force: true });
 mkdirSync(OUT_FREE, { recursive: true });

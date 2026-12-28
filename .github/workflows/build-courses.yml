@@ -18,5 +18,5 @@ jobs:
       - run: |
           git config user.name "courses-bot"
           git config user.email "courses-bot@users.noreply.github.com"
-          git add courses.html build.html pro-waitlist.html courses/free
+          git add courses.html build.html pro.html courses/free
           git diff --cached --quiet || (git commit -m "Rebuild courses page" && git push)
