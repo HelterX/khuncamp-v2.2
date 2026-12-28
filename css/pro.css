@@ -173,3 +173,19 @@ main.nb-wrap .nb-finish h2 { font-family: var(--f-slam) !important; }
 .nb-wrap p a { text-decoration: underline; }
 .nb-wrap .nb-faq a { color: var(--ink); }
 .nb-wrap .nb-note { margin-top: 24px; background: var(--purple-ink); }
+
+/* /affiliates additions */
+.aff-rules { min-width: 0; margin-top: 16px; background: var(--card); border: 2px solid var(--orange); border-radius: var(--radius); padding: 18px; }
+.aff-rules ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .6rem; }
+.aff-rules li { overflow-wrap: anywhere; }
+.aff-faq { display: grid; gap: 8px; margin-top: 14px; }
+.aff-faq details { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: .7rem .9rem; }
+.aff-faq summary { cursor: pointer; font-family: var(--f-head); font-weight: 700; font-size: 1.05rem; }
+.aff-faq p { margin: .5rem 0 0; color: var(--ink-2); }
+.aff-guide { margin: 24px 16px 40px; }
+.aff-soon { margin-top: 10px; }
+.nb-hero .aff-soon { color: var(--steel2); }
+.aff-kit { list-style: none; margin: 16px 0 24px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.aff-kit a { display: flex; flex-direction: column; gap: .5rem; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: .7rem; height: 100%; }
+.aff-kit img { width: 100%; height: auto; border-radius: 8px; }
+.aff-kit span { font-family: var(--f-hud); font-size: .74rem; overflow-wrap: anywhere; }

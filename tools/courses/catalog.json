@@ -1,5 +1,5 @@
 {
-  "version": "3.1",
+  "version": "5.0",
   "title": "Khun Camp AI Automations",
   "tiers": {
     "free": {
@@ -129,7 +129,8 @@
     },
     "-_n-JR0a8zQ": {
       "title": "🎬 Tokinada Bankai vs Shunsui AI Bleach | Reaction",
-      "status": "live"
+      "status": "scheduled",
+      "availableFrom": "2026-12-28T09:15:00Z"
     }
   },
   "modules": [
@@ -663,6 +664,216 @@
           "title": "Red-team every plan",
           "outcome": "Have a second model attack your plan before you run it.",
           "teaser": "The second-opinion loop and debate record we use on every big plan."
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "AI Co-Host 1: Design the Character",
+      "blurb": "A co-host character like Vex, a 5-piece plan and safety rules before a single line of code.",
+      "lessons": [
+        {
+          "id": "14.1",
+          "tier": "free",
+          "title": "What an AI co-host is (and isn't)",
+          "outcome": "Know what a co-host does on stream, what it never does, and where it fits your show.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "AI co-host map (5 pieces)",
+              "path": "pipelines/free/cohost-pipeline-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "14.2",
+          "tier": "free",
+          "title": "The 5-piece pipeline",
+          "outcome": "Map ears, brain, filter, voice and face to tools you already have.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "AI co-host map (5 pieces)",
+              "path": "pipelines/free/cohost-pipeline-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "14.3",
+          "tier": "free",
+          "title": "Persona starter prompt",
+          "outcome": "Design your co-host's character and system prompt in one sitting, then troll-test it.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Co-host persona starter",
+              "path": "prompts/free/08-cohost-persona-starter.md"
+            }
+          ]
+        },
+        {
+          "id": "14.4",
+          "tier": "free",
+          "title": "The safety layer",
+          "outcome": "Set the 6 rules: read-only, filter in and out, no personal info, no raw chat in memory, a mute button.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Co-host safety rules",
+              "path": "pipelines/free/cohost-safety-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "14.5",
+          "tier": "pro",
+          "title": "Persona and memory files",
+          "outcome": "Run the exact persona and weekly memory file format behind Vex.",
+          "teaser": "The real persona file, the memory format and the weekly review that keeps the character from drifting."
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "title": "AI Co-Host 2: Build It and Go Live",
+      "blurb": "A working local co-host in OBS: voice, emotion sprites, a chat queue and a safe rollout.",
+      "lessons": [
+        {
+          "id": "15.1",
+          "tier": "free",
+          "title": "Hardware reality on a laptop",
+          "outcome": "Split the load so your game, OBS and the co-host run together without overheating.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Co-host on a laptop",
+              "path": "pipelines/free/cohost-hardware-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "15.2",
+          "tier": "pro",
+          "title": "The bridge, line by line",
+          "outcome": "Wire ears, brain, filter, voice and face together with the bridge script.",
+          "teaser": "The full runnable bridge: push-to-talk, a local model, the two-way filter and a smoke test."
+        },
+        {
+          "id": "15.3",
+          "tier": "pro",
+          "title": "Giving it a voice",
+          "outcome": "Pick a voice, tune delivery per emotion and sync the mouth to the audio.",
+          "teaser": "Per-emotion delivery settings and the loudness envelope that drives the mouth."
+        },
+        {
+          "id": "15.4",
+          "tier": "pro",
+          "title": "The OBS avatar and emotion sprites",
+          "outcome": "Add a PNGTuber to OBS that changes face from the emotion tag.",
+          "teaser": "The avatar page, the green-screen sprite builder and optional facecam motion."
+        },
+        {
+          "id": "15.5",
+          "tier": "pro",
+          "title": "Chat queue and the comment playbook",
+          "outcome": "Feed it the best chat question every 30 seconds and give it real angles from your comments.",
+          "teaser": "The read-only chat queue, the 3-layer comment guard and how to build angle cards."
+        },
+        {
+          "id": "15.6",
+          "tier": "pro",
+          "title": "Rehearsal to live",
+          "outcome": "Go from offline rehearsal to a first live test to a regular show, with stop rules.",
+          "teaser": "The 3-stage rollout checklist, the troll drill and the stop rules."
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "title": "AI Anime Battles: Idea to 4K Short",
+      "blurb": "Make a high-craft AI fight Short people actually finish.",
+      "status": "coming-soon",
+      "lessons": [
+        {
+          "id": "16.1",
+          "title": "Pick a matchup people search for"
+        },
+        {
+          "id": "16.2",
+          "title": "Shot list and prompts"
+        },
+        {
+          "id": "16.3",
+          "title": "Generate, grade, cut"
+        },
+        {
+          "id": "16.4",
+          "title": "Sound, captions and the rating card"
+        },
+        {
+          "id": "16.5",
+          "title": "Credits, labels and upload"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Run AI Fully Offline",
+      "blurb": "Your own local model: setup, testing on your tasks, heat control and an offline library.",
+      "status": "coming-soon",
+      "lessons": [
+        {
+          "id": "17.1",
+          "title": "Pick a model for your hardware"
+        },
+        {
+          "id": "17.2",
+          "title": "One-command setup"
+        },
+        {
+          "id": "17.3",
+          "title": "Test it on your own tasks"
+        },
+        {
+          "id": "17.4",
+          "title": "Keep it cool"
+        },
+        {
+          "id": "17.5",
+          "title": "An offline reference library"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Run a Viewer-Voted Show",
+      "blurb": "A weekly episode your audience picks, with members' votes counted double.",
+      "status": "coming-soon",
+      "lessons": [
+        {
+          "id": "18.1",
+          "title": "The format"
+        },
+        {
+          "id": "18.2",
+          "title": "Collecting votes"
+        },
+        {
+          "id": "18.3",
+          "title": "The episode engine"
+        },
+        {
+          "id": "18.4",
+          "title": "The promo"
+        },
+        {
+          "id": "18.5",
+          "title": "A weekly rhythm"
         }
       ]
     }

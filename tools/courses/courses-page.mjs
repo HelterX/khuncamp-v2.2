@@ -1,10 +1,11 @@
-// The /courses page body ("Station Khun" design, v4.3). A port of Shawn's _build/build.py: keep the markup in step
+// The /courses page body ("Station Khun" design, v5). A port of Shawn's _build/build.py: keep the markup in step
 // with his preview.html. Styles are in css/station.css, behaviour in station.js, wording in content.json.
 
 const LOCK = "\u{1F512}";
 const pad2 = (n) => String(n).padStart(2, "0");
 const anchor = (id) => "lesson-" + String(id).replace(/\./g, "-");
 
+// Fourth value: the tool's affiliate link. Add one ONLY after Shawn sends it; empty means the official link.
 const tools = [
   ["Wispr Flow", "Voice-to-prompt dictation", "https://wisprflow.ai/"],
   ["Claude / Claude Code", "AI agent builder", "https://claude.ai/"],
@@ -12,6 +13,8 @@ const tools = [
   ["OBS Studio", "Free screen and multi-track audio capture", "https://obsproject.com/"],
   ["FFmpeg + NVENC", "Free 4K60 rendering", "https://ffmpeg.org/"],
   ["faster-whisper", "Local word-timestamp transcription", "https://github.com/SYSTRAN/faster-whisper"],
+  ["llama.cpp", "Free local AI model server (co-host brain)", "https://github.com/ggml-org/llama.cpp"],
+  ["edge-tts", "Free text-to-speech (co-host voice)", "https://github.com/rany2/edge-tts"],
 ];
 
 export function renderCourses({ catalog, ok, C, esc, freeHref, showAds, email, checkout }) {
@@ -34,14 +37,23 @@ export function renderCourses({ catalog, ok, C, esc, freeHref, showAds, email, c
     return { pro: true, id: l.id, title: l.title, outcome: l.outcome, teaser: l.teaser || "" };
   };
 
+  // Coming-soon stations: outline only (id and title). Not tickable and not counted.
+  const soonView = (l) => {
+    if (l.outcome || l.teaser || l.tier) throw new Error("coming-soon lesson " + l.id + " carries private data; re-run with --import");
+    return { soon: true, id: l.id, title: l.title };
+  };
+
   const levelOf = (n) => C.levels.find((lv) => n >= lv.from && n <= lv.to) || C.levels.at(-1);
   const stations = catalog.modules.map((m) => {
-    const lessons = m.lessons.map((l) => (l.tier === "pro" ? proView(l) : freeView(l)));
-    const free = lessons.filter((l) => !l.pro).length;
-    return { number: m.number, title: m.title, blurb: m.blurb, level: m.level || levelOf(m.number).key, minutes: m.minutes || free * C.minutesPerLesson, free, pro: lessons.length - free, lessons, tip: C.tips[String(m.number)] || "" };
+    const soon = m.status === "coming-soon";
+    const lessons = m.lessons.map((l) => (soon ? soonView(l) : l.tier === "pro" ? proView(l) : freeView(l)));
+    const free = soon ? 0 : lessons.filter((l) => !l.pro).length;
+    return { soon, number: m.number, title: m.title, blurb: m.blurb, level: m.level || levelOf(m.number).key, minutes: m.minutes || free * C.minutesPerLesson, free, pro: soon ? 0 : lessons.length - free, lessons, tip: C.tips[String(m.number)] || "" };
   });
   const levels = C.levels.map((lv) => ({ ...lv, stations: stations.filter((s) => s.level === lv.key) }));
-  const all = stations.flatMap((s) => s.lessons);
+  const live = stations.filter((s) => !s.soon);
+  const soonCount = stations.length - live.length;
+  const all = live.flatMap((s) => s.lessons);
   const nFree = all.filter((l) => !l.pro).length;
   const nPro = all.length - nFree;
   for (const id of C.quickLessons) if (!all.some((l) => l.id === id && !l.pro)) throw new Error("quick lesson is not a free lesson: " + id);
@@ -71,7 +83,17 @@ export function renderCourses({ catalog, ok, C, esc, freeHref, showAds, email, c
     return `<li class="nb-lesson" id="${anchor(l.id)}" data-lesson="${esc(l.id)}"><div class="nb-lrow"><button type="button" class="nb-check" data-lesson="${esc(l.id)}" aria-pressed="false" aria-label="Mark lesson ${esc(l.id)} done"></button><div class="nb-ltxt"><span class="nb-lid">${esc(TS.toUpperCase())} // ${esc(l.id)}</span><h4>${esc(l.title)}</h4><p>${esc(l.outcome)}</p>${vids}${note}${links}</div></div></li>`;
   };
 
+  const soonHtml = (s, lv) => `<article class="nb-station is-soon" id="station-${s.number}" data-station="${s.number}" data-level="${s.level}" data-soon>
+<span class="nb-node" aria-hidden="true"><span class="num">${s.number}</span></span>
+<details class="nb-card"><summary>
+<div class="nb-thumb"><div class="nb-hud"><span class="nb-st is-soon" data-status>COMING SOON</span><span>Block ${lv.n} &middot; ${esc(lv.name)}</span></div><h3 class="nb-headline">${esc(s.title)}</h3><span class="nb-pill">${s.lessons.length} LESSONS PLANNED</span><span class="nb-code" aria-hidden="true"><small>B${lv.n} / ST</small>${pad2(s.number)}</span></div>
+<div class="nb-sumbody"><div class="nb-meta"><span class="nb-time">Coming soon</span><span class="nb-badge">Outline</span></div><div class="nb-sumrow"><p class="nb-out"><b>You'll leave with:</b> ${esc(s.blurb)}</p><span class="nb-tog" aria-hidden="true"></span></div></div>
+</summary><div class="nb-body"><ul class="nb-lessons">
+${s.lessons.map((l) => `<li class="nb-lesson is-soon" id="${anchor(l.id)}"><div class="nb-lrow"><span class="nb-lock" aria-hidden="true">&#9675;</span><div class="nb-ltxt"><span class="nb-lid">SOON // ${esc(l.id)}</span><h4>${esc(l.title)}</h4></div></div></li>`).join("\n")}
+</ul><p class="nb-fine"><a href="/build">Tell me when this station opens</a></p></div></details></article>`;
+
   const stationHtml = (s, lv) => {
+    if (s.soon) return soonHtml(s, lv);
     const locked = s.free === 0;
     const node = locked ? LOCK : `<span class="num">${s.number}</span>`;
     const code = locked ? LOCK : pad2(s.number);
@@ -118,7 +140,7 @@ ${s.lessons.map(lessonHtml).join("\n")}
 <p class="nb-kick">// Station Khun &middot; ${esc(TL)}</p>
 <h1 id="h-hero"><span class="nb-steel">Build an AI team for your videos.</span> <span class="nb-hl">Start with one prompt.</span></h1>
 <div class="nb-swoosh" aria-hidden="true"></div>
-<p class="nb-lede">One path, ${stations.length} stations, ${nFree} ${esc(TS)} lessons. You approve every step. Your first win takes 5 minutes, right here on this page.</p>
+<p class="nb-lede">One path, ${live.length} stations, ${nFree} ${esc(TS)} lessons. You approve every step. Your first win takes 5 minutes, right here on this page.</p>
 </div>
 <div class="nb-win nb-frame" id="quick-win" aria-labelledby="h-win">
 <span class="cn tl" aria-hidden="true"></span><span class="cn br" aria-hidden="true"></span>
@@ -168,7 +190,8 @@ ${flagEmbed ? "" : '<p class="nb-fine"><a href="/build">Tell me when the video i
 <section class="nb-sec" id="path" aria-labelledby="h-path">
 <div class="nb-sec-head">
 <p class="nb-kick">// Program guide</p>
-<h2 id="h-path">${C.levels.length} blocks, ${stations.length} stations, <span class="nb-hl">one direction</span></h2>
+<h2 id="h-path">${C.levels.length} blocks, ${live.length} stations, <span class="nb-hl">one direction</span></h2>
+${soonCount ? `<p class="nb-fine">+${soonCount} stations coming soon at the end of the path.</p>\n` : ""}
 <p>Work top to bottom. Tick each lesson when you've done it. Your progress saves in this browser.</p>
 </div>
 <ol class="nb-map" aria-label="Levels">${map}</ol>
@@ -193,6 +216,7 @@ ${ready ? `<p class="nb-fine">Secure checkout by Gumroad. Tax added at checkout 
 <p class="nb-status" role="status"></p>
 <p class="nb-fine">Used only for course updates. <a href="/privacy">Privacy</a></p>
 </form>`}
+<p class="nb-fine">Run a community? <a href="/affiliates">Promote Khun Camp Pro and earn 30% per sale</a>.</p>
 <div class="nb-guide">${ava}<p class="nb-bubble"><b>Shawn</b>${esc(C.finishTip)}</p></div>
 <p class="nb-signoff">Standing by</p>
 </section>
@@ -206,7 +230,7 @@ ${ready ? `<p class="nb-fine">Secure checkout by Gumroad. Tax added at checkout 
 <div class="nb-box">
 <p class="nb-kick">// Core stack</p>
 <h3>Tools shown in lessons</h3>
-<ul class="nb-tools">${tools.map(([n, d, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>${esc(d)}</li>`).join("")}</ul>
+<ul class="nb-tools">${tools.map(([n, d, u, aff]) => `<li><a href="${aff || u}" target="_blank" rel="${aff ? "sponsored noopener" : "noopener"}">${esc(n)}</a>${esc(d)}</li>`).join("")}</ul>
 <p class="nb-fine">Some tool links on this site may be affiliate links at no extra cost to you. Free lessons stay free.</p>
 </div>
 </section>
@@ -217,8 +241,9 @@ ${rate(true)}
 <div class="nb-box is-pro-card">
 <p class="nb-kick">${LOCK} ${nPro} Pro lessons ahead</p>
 <h3>The exact files behind the channel</h3>
-<p>Role files, the work queue, the full video factory, the slot picker and the offline AI reviewer.</p>
+<p>Role files, the work queue, the full video factory, the AI co-host kit and the offline AI reviewer.</p>
 <div class="nb-actions"><a class="nb-btn is-pro is-small" ${buy("monthly")}>Get Pro &middot; ${price.monthly}/mo</a><a class="nb-link" ${buy("lifetime")}>or ${price.lifetime} lifetime</a></div>
+<p class="nb-fine"><a class="nb-link" href="/affiliates">Earn 30% promoting Pro</a></p>
 </div>
 ${ad("Ad", "Ad slot")}
 </aside>
@@ -228,7 +253,7 @@ ${ad("Ad", "Ad slot")}
     free: nFree,
     pro: nPro,
     title: `AI Automations Courses: ${TL} + Pro | Khun Camp`,
-    description: `A step-by-step path to running an AI content team. ${TL} lessons cost nothing: your first win in 5 minutes, then ${stations.length} stations from beginner prompts to a full video pipeline.`,
+    description: `A step-by-step path to running an AI content team. ${TL} lessons cost nothing: your first win in 5 minutes, then ${live.length} stations from beginner prompts to your own AI co-host.`,
     mainAttrs: ` class="nb-wrap" data-nb data-total="${nFree}" data-quick="${esc(C.quickLessons.join(","))}" data-tier-short="${esc(TS)}" data-verdicts="${esc(JSON.stringify(C.verdicts))}"`,
     main,
     after: `  <div class="nb-sticky" aria-label="Your progress">

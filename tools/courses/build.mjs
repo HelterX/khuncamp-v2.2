@@ -1,4 +1,4 @@
-// Builds /courses, /pro, the free resource pages and the course waitlist page from tools/courses/catalog.json.
+// Builds /courses, /pro, /affiliates, the free resource pages and the course waitlist page from tools/courses/catalog.json.
 //
 //   node tools/courses/build.mjs                          rebuild the pages
 //   node tools/courses/build.mjs --import "<pack folder>" take a new pack from Shawn, then rebuild
@@ -10,17 +10,19 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderCourses } from "./courses-page.mjs";
 import { renderPro } from "./pro-page.mjs";
+import { renderAffiliates, renderKit } from "./affiliates-page.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
 const CATALOG = join(HERE, "catalog.json");
 const FREE = join(HERE, "free");
 const OUT_FREE = join(ROOT, "courses", "free");
+const KIT = join(ROOT, "affiliates", "kit"); // promo images affiliates can download
 
 const NOINDEX = true; // set to false, and add the pages to sitemap.xml, when Shawn approves the launch
 const CSS_V = 5;
-const STATION_CSS_V = 3;
-const PRO_CSS_V = 2;
+const STATION_CSS_V = 4;
+const PRO_CSS_V = 3;
 const SHOW_AD_SLOTS = false; // AdSense is off until Shawn says yes; the slots stay in the page, hidden
 const EMAIL = "Shawn@getkhuncamp.com";
 
@@ -43,6 +45,11 @@ const checkout = {
   buy: (plan, fallback = PRO_PAGE) => `href="${PRO_READY ? esc(GUMROAD[plan]) : fallback}"`,
 };
 
+// ---------- affiliates (Gumroad runs the program) ----------
+// Paste Gumroad's affiliate signup link here when Shawn sends it. Until it is a real https link,
+// the join buttons on /affiliates lead to /pro and a "Signups open soon" line shows.
+const AFFILIATE_SIGNUP_URL = "AFFILIATE_SIGNUP_URL";
+
 // The site's smooth scroll would move the page behind the open overlay instead of scrolling the overlay.
 const overlayScrollFix = `  <script>
     new MutationObserver(function () {
@@ -60,7 +67,14 @@ const write = (path, text) => writeFileSync(path, text.replace(/\r\n/g, "\n"));
 function importPack(pack) {
   const full = JSON.parse(readFileSync(join(pack, "catalog.json"), "utf8"));
   const used = new Set(full.flagship.videoIds || []);
-  const modules = full.modules.map((m) => ({
+  // coming-soon stations: outline only (id and title), nothing else reaches this repo
+  const modules = full.modules.map((m) => m.status === "coming-soon" ? {
+    number: m.number,
+    title: m.title,
+    blurb: m.blurb,
+    status: m.status,
+    lessons: m.lessons.map((l) => ({ id: l.id, title: l.title })),
+  } : ({
     number: m.number,
     title: m.title,
     blurb: m.blurb,
@@ -75,16 +89,22 @@ function importPack(pack) {
   const out = { version: full.version, title: full.title, tiers: full.tiers, tierLabels: full.tierLabels, flagship: full.flagship, videos, modules };
   write(CATALOG, JSON.stringify(out, null, 2) + "\n");
 
-  // a design-only pack carries no free files: keep the ones we have
+  // A full pack (prompts/free and pipelines/free) replaces the free files. An update pack keeps its new ones
+  // under free/: those are added to what we have. A design-only pack carries none.
   const dirs = ["prompts/free", "pipelines/free"];
-  if (!dirs.every((d) => existsSync(join(pack, d)))) return;
-  rmSync(FREE, { recursive: true, force: true });
-  mkdirSync(FREE, { recursive: true });
-  for (const dir of dirs) {
-    for (const f of readdirSync(join(pack, dir)).filter((f) => f.endsWith(".md"))) {
-      write(join(FREE, f), readFileSync(join(pack, dir, f), "utf8"));
+  const copy = (from) => {
+    mkdirSync(FREE, { recursive: true });
+    for (const dir of dirs.filter((d) => existsSync(join(from, d)))) {
+      for (const f of readdirSync(join(from, dir)).filter((f) => f.endsWith(".md"))) {
+        write(join(FREE, f), readFileSync(join(from, dir, f), "utf8"));
+      }
     }
+  };
+  if (dirs.every((d) => existsSync(join(pack, d)))) {
+    rmSync(FREE, { recursive: true, force: true });
+    copy(pack);
   }
+  copy(join(pack, "free"));
 }
 
 // ---------- video gate ----------
@@ -135,7 +155,8 @@ const links = [["brands", "Brands"], ["events", "Events"], ["books", "Books"], [
 const li = (list) => list.map(([h, t]) => `<li><a href="/${h}">${t}</a></li>`).join("");
 
 // sheet: a "Station Khun" design page (own stylesheet and fonts, nav not floating over the page)
-function page({ path, title, description, main, scripts = "", sheet = "", mainAttrs = "", after = "" }) {
+// plain: no analytics, checkout or form scripts (the affiliate pages)
+function page({ path, title, description, main, scripts = "", sheet = "", mainAttrs = "", after = "", plain = false }) {
   return `<!doctype html>
 <!-- Built by tools/courses/build.mjs. Edit the builder or the catalog, not this file. -->
 <html lang="en">
@@ -164,7 +185,7 @@ ${sheet
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-${sheet && PRO_READY ? '  <script src="https://gumroad.com/js/gumroad.js"></script>\n' : ""}</head>
+${sheet && PRO_READY && !plain ? '  <script src="https://gumroad.com/js/gumroad.js"></script>\n' : ""}</head>
 <body class="${sheet ? "nb-page" : "theme-dark-warm"}">
 
   <header class="nav ${sheet ? "theme-dark-warm" : "nav--overlay"}">
@@ -198,7 +219,7 @@ ${after}
         <div class="footer-editorial-right">
           <div>
             <p class="eyebrow" style="margin:0;">Navigate</p>
-            <ul>${li([["brands", "Brands"], ["events", "Events"], ["books", "Books"], ["founder", "About"], ["offer", "Content service"], ["proof", "Proof"], ["blog", "Blog"], ["press", "Press kit"], ["contact", "Contact"]])}</ul>
+            <ul>${li([["brands", "Brands"], ["events", "Events"], ["books", "Books"], ["founder", "About"], ["offer", "Content service"], ["proof", "Proof"], ["blog", "Blog"], ["courses", "Courses"], ["pro", "Khun Camp Pro"], ["affiliates", "Affiliates"], ["press", "Press kit"], ["contact", "Contact"]])}</ul>
           </div>
           <div>
             <p class="eyebrow" style="margin:0;">Contact</p>
@@ -217,8 +238,7 @@ ${after}
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script src="/js/nav.js?v=17"></script>
-  <script src="/js/tracking.js?v=5"></script>
-${sheet && PRO_READY ? overlayScrollFix : ""}${scripts}  <script src="/js/main.js?v=22"></script>
+${plain ? "" : '  <script src="/js/tracking.js?v=5"></script>\n'}${sheet && PRO_READY && !plain ? overlayScrollFix : ""}${scripts}  <script src="/js/main.js?v=22"></script>
 </body>
 </html>
 `;
@@ -394,6 +414,12 @@ write(join(ROOT, "build.html"), waitlistPage({
 const C = JSON.parse(readFileSync(join(HERE, "content.json"), "utf8"));
 const pro = renderPro({ catalog, esc, checkout, waitlistAction: C.waitlistAction, email: EMAIL });
 write(join(ROOT, "pro.html"), page({ path: "pro", ...pro, sheet: "/css/pro.css?v=" + PRO_CSS_V, scripts: formScript }));
+
+const sheet = "/css/pro.css?v=" + PRO_CSS_V;
+const aff = renderAffiliates({ catalog, esc, price: checkout.price, cap: checkout.cap, signupUrl: AFFILIATE_SIGNUP_URL, email: EMAIL });
+write(join(ROOT, "affiliates.html"), page({ path: "affiliates", ...aff, sheet, plain: true }));
+const images = readdirSync(KIT).filter((f) => f.endsWith(".png")).sort();
+write(join(ROOT, "affiliates", "kit.html"), page({ path: "affiliates/kit", ...renderKit({ files: images, esc }), sheet, plain: true }));
 
 rmSync(OUT_FREE, { recursive: true, force: true });
 mkdirSync(OUT_FREE, { recursive: true });

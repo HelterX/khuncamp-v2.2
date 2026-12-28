@@ -61,6 +61,16 @@
       "title": "Go local, go deep, go public",
       "blurb": "Offline AI, data-driven picks, AI video craft and building in public.",
       "tag": "EXPERT"
+    },
+    {
+      "key": "labs",
+      "name": "Labs",
+      "n": 5,
+      "from": 14,
+      "to": 18,
+      "title": "Build a co-host, go offline, try new formats",
+      "blurb": "Your own AI co-host like Vex, then new stations as they open.",
+      "tag": "LABS"
     }
   ],
   "tips": {
@@ -70,7 +80,9 @@
     "3": "I say yes once per task and every session reads it from one file. That's how I stopped babysitting agents.",
     "5": "These rules came from 292 of my own Shorts. Not theory.",
     "11": "My megas get about 9x the views of short reactions. The numbers told me that, not my gut.",
-    "12": "Watch two of these, then rate one with my lens. You'll start spotting slop fast."
+    "12": "Watch two of these, then rate one with my lens. You'll start spotting slop fast.",
+    "14": "Vex started as one prompt and a blocklist. Get the character and the safety rules right before you touch code.",
+    "15": "Rehearse with trolls before you go live. If 5 troll lines don't get skipped, she isn't ready."
   },
   "introTip": "Hey, I'm Shawn. I run my channel with a team of AI agents and I approve every step. This is the path I'd take if I started today. Do the first win, then follow the stations.",
   "finishTip": "That's the Community Service path. Pro is what I actually run every day, file for file.",
@@ -97,7 +109,7 @@
     "3.3",
     "4.3",
     "7.2",
-    "10.2",
+    "15.2",
     "12.5"
   ],
   "minutesPerLesson": 10,

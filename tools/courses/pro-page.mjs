@@ -6,7 +6,7 @@ export function renderPro({ catalog, esc, checkout, waitlistAction, email }) {
   const TS = TL.replace(/ Content$/, "");
   const { price, cap, ready, buy } = checkout;
   // Pro: only id, title and outcome reach this page.
-  const lessons = catalog.modules.flatMap((m) => m.lessons.filter((l) => l.tier === "pro"));
+  const lessons = catalog.modules.filter((m) => m.status !== "coming-soon").flatMap((m) => m.lessons.filter((l) => l.tier === "pro"));
   const n = lessons.length;
 
   const main = `<section class="nb-hero nb-dark" aria-labelledby="h-pro">
@@ -14,7 +14,7 @@ export function renderPro({ catalog, esc, checkout, waitlistAction, email }) {
 <h1 id="h-pro"><span class="nb-steel">The exact files behind the channel.</span> <span class="nb-hl">All ${n} Pro lessons.</span></h1>
 <div class="nb-swoosh" aria-hidden="true"></div>
 <p class="nb-lede">The role files, the video factory, the upload system and the templates I run my own channels on. One pack, delivered by Gumroad. The ${esc(TL)} lessons stay free.</p>
-<ul class="nb-chips" aria-label="What you get"><li><b>${n}</b> lessons</li><li><b>26</b> files</li><li><b>11</b> templates</li><li>Instant download</li></ul>
+<ul class="nb-chips" aria-label="What you get"><li><b>${n}</b> lessons</li><li><b>57</b> files</li><li><b>11</b> templates</li><li>AI co-host kit</li><li>Instant download</li></ul>
 </section>
 <section class="nb-plans nb-dark" id="plans" aria-label="Pick a plan">
 <article class="nb-plan" aria-labelledby="h-monthly">
@@ -63,7 +63,7 @@ ${lessons.map((l) => `<li><span class="nb-lid">PRO // ${esc(l.id)}</span><b>${es
 <h2 id="h-who">Built for solo creators who want a crew</h2>
 <div class="nb-two">
 <div class="nb-box"><h3>Good fit</h3><ul><li>You make videos and want AI agents doing the editing, packaging and checks</li><li>You already use an AI chat or coding agent and want real files, not theory</li><li>You want to approve every public step yourself</li></ul></div>
-<div class="nb-box"><h3>Not a fit</h3><ul><li>You want a done-for-you channel or guaranteed views or income</li><li>You want ready-to-run code. The pack is prompts, specs and templates your agent builds from</li><li>You haven't tried the ${esc(TS)} path yet. Start there</li></ul></div>
+<div class="nb-box"><h3>Not a fit</h3><ul><li>You want a done-for-you channel or guaranteed views or income</li><li>You want a finished app. Most of the pack is prompts, specs and templates your agent builds from. The AI co-host kit is the one runnable part</li><li>You haven't tried the ${esc(TS)} path yet. Start there</li></ul></div>
 </div>
 </section>
 <section class="nb-sec" aria-labelledby="h-faq">
@@ -87,6 +87,7 @@ ${lessons.map((l) => `<li><span class="nb-lid">PRO // ${esc(l.id)}</span><b>${es
 <div class="row"><input type="email" id="e-pro" name="email" placeholder="you@email.com" required autocomplete="email"><button type="submit" class="nb-btn is-outline">Keep me posted</button></div>
 <p class="nb-status" role="status"></p>
 <p class="nb-fine">Used only for course updates. <a href="/privacy">Privacy</a></p>
+<p class="nb-fine">Run a community or a channel? <a href="/affiliates">Promote Khun Camp Pro and earn 30% per sale</a>.</p>
 </form>
 <div class="nb-guide"><span class="nb-ava" aria-hidden="true">KS<img src="/images/courses/chibi.png" alt="" width="54" height="54" loading="lazy" onerror="this.remove()"></span><p class="nb-bubble"><b>Shawn</b>These are the same files I use every day. Start with lesson 2.2, set up one chief of staff, then add the factory. Take it one station at a time.</p></div>
 <p class="nb-signoff">Standing by</p>
@@ -94,7 +95,7 @@ ${lessons.map((l) => `<li><span class="nb-lid">PRO // ${esc(l.id)}</span><b>${es
 
   return {
     title: "Khun Camp Pro: the files behind the channel | Khun Camp",
-    description: `All ${n} Pro lessons as one pack: role files, the video factory, the upload system and templates. ${price.monthly}/month or ${price.lifetime} lifetime.`,
+    description: `All ${n} Pro lessons as one pack: role files, the video factory, the upload system, templates and a runnable AI co-host kit. ${price.monthly}/month or ${price.lifetime} lifetime.`,
     mainAttrs: ' class="nb-wrap"',
     main,
   };

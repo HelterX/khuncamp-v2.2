@@ -451,3 +451,11 @@ main.nb-wrap .nb-level h2, main.nb-wrap .nb-finish h2 { font-family: var(--f-sla
 .nb-wrap a.nb-yt { color: #fff; }
 body:has(.kc-consent) .nb-sticky { display: none; }
 .nb-wrap .nb-rail .is-pro-card a.nb-link { color: #fff; }
+
+/* coming-soon stations (outline only) */
+.nb-st.is-soon { background: rgba(255, 210, 63, .14); border-color: var(--gold); color: var(--gold); }
+.nb-station.is-soon .nb-card { border-style: dashed; opacity: .92; }
+.nb-station.is-soon .nb-node { border-style: dashed; }
+.nb-lesson.is-soon h4 { margin: .1rem 0 0; }
+.nb-lesson.is-soon .nb-lock { color: var(--ink-2); }
+.nb-wrap .nb-rail .is-pro-card .nb-fine a.nb-link { font-size: inherit; }

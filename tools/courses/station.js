@@ -100,7 +100,8 @@
       if (tag) {
         var num = ("0" + st.getAttribute("data-station")).slice(-2);
         var label = "ST " + num, cls = "";
-        if (free === 0) { label = "PRO // LOCKED"; cls = "is-pro"; }
+        if (st.hasAttribute("data-soon")) { label = "COMING SOON"; cls = "is-soon"; }
+        else if (free === 0) { label = "PRO // LOCKED"; cls = "is-pro"; }
         else if (done) { label = "CLEARED"; cls = "is-done"; }
         else if (cur) { label = "NOW PLAYING"; cls = "is-now"; }
         else if (nxt) { label = "UP NEXT"; cls = "is-next"; }
