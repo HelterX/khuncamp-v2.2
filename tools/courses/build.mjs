@@ -21,7 +21,7 @@ const KIT = join(ROOT, "affiliates", "kit"); // promo images affiliates can down
 
 const NOINDEX = true; // set to false, and add the pages to sitemap.xml, when Shawn approves the launch
 const CSS_V = 5;
-const STATION_CSS_V = 4;
+const STATION_CSS_V = 5;
 const PRO_CSS_V = 3;
 const SHOW_AD_SLOTS = false; // AdSense is off until Shawn says yes; the slots stay in the page, hidden
 const EMAIL = "Shawn@getkhuncamp.com";

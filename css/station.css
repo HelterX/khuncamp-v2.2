@@ -459,3 +459,10 @@ body:has(.kc-consent) .nb-sticky { display: none; }
 .nb-lesson.is-soon h4 { margin: .1rem 0 0; }
 .nb-lesson.is-soon .nb-lock { color: var(--ink-2); }
 .nb-wrap .nb-rail .is-pro-card .nb-fine a.nb-link { font-size: inherit; }
+/* five levels on one row, also on phones */
+.nb-map { grid-template-columns: repeat(5, 1fr); }
+.nb-map::before { left: 11%; right: 11%; }
+@media (max-width: 560px) {
+  .nb-map { gap: 2px; padding-left: 2px; padding-right: 2px; }
+  .nb-map .lv { font-size: .62rem; letter-spacing: .04em; }
+}
