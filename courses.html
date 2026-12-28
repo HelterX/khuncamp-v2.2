@@ -1,139 +1,450 @@
 <!doctype html>
+<!-- Built by tools/courses/build.mjs. Edit the builder or the catalog, not this file. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Remove noindex when the placeholders are filled and the page is approved to launch. -->
   <meta name="robots" content="noindex" />
-  <meta name="description" content="Free AI automations courses from Khun Camp: one flagship lesson for beginner to expert, plus a free mini-course added weekly." />
-  <title>Free AI Automations Courses | Khun Camp</title>
+  <title>AI Automations Courses | Khun Camp</title>
+  <meta name="description" content="Learn how one creator runs a multi-agent AI content pipeline, from your first prompt to a full video factory. Free lessons, plus a Pro library of the full pipelines." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="KhunShawn" />
   <meta property="og:url" content="https://khuncamp.com/courses" />
   <link rel="canonical" href="https://khuncamp.com/courses">
-  <meta property="og:title" content="Free AI Automations Courses | Khun Camp" />
-  <meta property="og:description" content="Free AI automations courses from Khun Camp: one flagship lesson for beginner to expert, plus a free mini-course added weekly." />
+  <meta property="og:title" content="AI Automations Courses | Khun Camp" />
+  <meta property="og:description" content="Learn how one creator runs a multi-agent AI content pipeline, from your first prompt to a full video factory. Free lessons, plus a Pro library of the full pipelines." />
   <meta property="og:image" content="https://khuncamp.com/images/og-khunshawn.png" />
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/chakra-petch-700.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=194">
-  <link rel="stylesheet" href="css/courses.css?v=2">
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=3">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="/css/style.css?v=194">
+  <link rel="stylesheet" href="/css/courses.css?v=3">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 </head>
 <body class="theme-dark-warm">
 
   <header class="nav nav--overlay">
     <div class="nav-inner">
-      <a href="/" class="brand">
-        <span class="brand-name">KHUN<b>SHAWN</b></span>
-      </a>
-
-      <ul class="nav-links nav-desktop">
-        <li><a href="brands">Brands</a></li>
-        <li><a href="events">Events</a></li>
-        <li><a href="books">Books</a></li>
-        <li><a href="courses">Courses</a></li>
-        <li><a href="founder">About</a></li>
-        <li><a href="brands?src=nav#inquire" class="btn btn-primary">Work with me</a></li>
-      </ul>
-
+      <a href="/" class="brand"><span class="brand-name">KHUN<b>SHAWN</b></span></a>
+      <ul class="nav-links nav-desktop"><li><a href="/brands">Brands</a></li><li><a href="/events">Events</a></li><li><a href="/books">Books</a></li><li><a href="/courses">Courses</a></li><li><a href="/founder">About</a></li><li><a href="/brands?src=nav#inquire" class="btn btn-primary">Work with me</a></li></ul>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-mobile-menu" aria-label="Toggle menu">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" /></svg>
       </button>
     </div>
-
     <div id="nav-mobile-menu" class="nav-mobile">
-      <ul>
-        <li><a href="brands">Brands</a></li>
-        <li><a href="events">Events</a></li>
-        <li><a href="books">Books</a></li>
-        <li><a href="courses">Courses</a></li>
-        <li><a href="founder">About</a></li>
-      </ul>
-      <a href="brands?src=nav#inquire" class="btn btn-primary">Work with me</a>
+      <ul><li><a href="/brands">Brands</a></li><li><a href="/events">Events</a></li><li><a href="/books">Books</a></li><li><a href="/courses">Courses</a></li><li><a href="/founder">About</a></li></ul>
+      <a href="/brands?src=nav#inquire" class="btn btn-primary">Work with me</a>
     </div>
   </header>
 
   <main>
-    <div class="cr">
+    <div class="cr cr-wide">
       <header>
-        <p class="cr-kick">Free courses</p>
-        <h1>Free AI automations courses</h1>
-        <p class="cr-lede">Start with the flagship lesson, then follow the free mini-course as new modules are added each week.</p>
+        <p class="cr-badges"><span class="cr-badge">22 free lessons</span><span class="cr-badge is-pro">18 Pro lessons</span></p>
+        <h1>Khun Camp AI Automations</h1>
+        <p class="cr-lede">Learn how one creator runs a team of AI agents, from beginner prompts to a full video pipeline, with a human approving every step. Free lessons cover the ideas and starter prompts. Pro holds the full pipelines that built the channel.</p>
         <div class="cr-actions">
-          <a class="cr-btn" href="/build">Join the waitlist</a>
-          <a class="cr-btn is-outline" href="mailto:hello@khuncamp.com?subject=AI%20automation%20setup%20inquiry">Setup inquiry</a>
+          <a class="cr-btn" href="#flagship">Start free</a>
+          <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
         </div>
       </header>
 
-      <section class="cr-sec" aria-labelledby="cr-flagship">
-        <p class="cr-kick">Flagship lesson &middot; 22 min</p>
-        <h2 id="cr-flagship">AI Automations: Beginner, Advanced &amp; Expert</h2>
-        <!-- Put the cleared KhunSpace video ID in data-video-id. Nothing else is needed. -->
-        <div class="cr-player" data-video-id="" data-title="AI Automations: Beginner, Advanced and Expert"><p>Video coming soon on KhunSpace.</p></div>
-      </section>
+      <div class="cr-ad" aria-label="Advertisement slot">Ad placeholder: top</div>
 
-      <div class="cr-ad">Ad placeholder 1</div>
+      <div class="cr-grid">
+        <div>
+          <section class="cr-flag" id="flagship" aria-labelledby="h-flagship">
+            <p class="cr-kick">Flagship lesson &middot; 22 min &middot; Free</p>
+            <h2 id="h-flagship">AI Automations: Beginner, Advanced &amp; Expert</h2>
+            <p>Go from your first four-part prompt to a raw-recording-to-scheduled-upload loop in one sitting.</p>
+            <div class="cr-player is-empty"><p>Video coming soon on KhunSpace.<br><a href="/build">Join the waitlist</a></p></div>
+            <ul class="cr-chapters"><li><span>0:00</span>Intro</li><li><span>0:38</span>Beginner: voice-to-prompt</li><li><span>1:40</span>Why this works (proof)</li><li><span>3:50</span>RCCF in four parts</li><li><span>5:21</span>Intermediate: raw recording to scheduled upload</li><li><span>8:15</span>Advanced: routines that run while you record</li><li><span>11:15</span>Scaling beyond video</li><li><span>16:03</span>Honest results</li><li><span>18:49</span>Expert: the levels of AI</li><li><span>19:04</span>Five steps to build your first loop</li></ul>
+            <ul class="cr-res"><li><a href="/courses/free/01-rccf-starter">RCCF starter</a></li><li><a href="/courses/free/02-voice-to-prompt">Voice cleanup prompt</a></li></ul>
+          </section>
 
-      <section class="cr-sec" aria-labelledby="cr-mini">
-        <p class="cr-kick">Free mini-course &middot; added weekly</p>
-        <h2 id="cr-mini">Mini-course modules</h2>
-        <div class="cr-mods">
-        <article class="cr-mod">
-          <p class="cr-kick">Module 0</p>
-          <h3>Start here</h3>
-          <p>What AI automation can and can't do, and how to pick your first task.</p>
-          <span class="cr-soon">Coming soon</span>
-        </article>
-        <article class="cr-mod">
-          <p class="cr-kick">Module 1</p>
-          <h3>Your first automation</h3>
-          <p>Connect a trigger, an AI step and an action from start to finish.</p>
-          <span class="cr-soon">Coming soon</span>
-        </article>
-        <article class="cr-mod">
-          <p class="cr-kick">Module 2</p>
-          <h3>Prompts that hold up</h3>
-          <p>Write clear instructions and get output in the same format each time.</p>
-          <span class="cr-soon">Coming soon</span>
-        </article>
-        <article class="cr-mod">
-          <p class="cr-kick">Module 4</p>
-          <h3>Connect your everyday apps</h3>
-          <p>Move information between email, spreadsheets and chat without copy and paste.</p>
-          <span class="cr-soon">Coming soon</span>
-        </article>
-        <article class="cr-mod">
-          <p class="cr-kick">Module 7</p>
-          <h3>Agents for multi-step work</h3>
-          <p>Let AI choose the next step, with limits and a human check.</p>
-          <span class="cr-soon">Coming soon</span>
-        </article>
-        <article class="cr-mod">
-          <p class="cr-kick">Module 9</p>
-          <h3>Keep it running</h3>
-          <p>Testing, error alerts and cost control so your automations keep working.</p>
-          <span class="cr-soon">Coming soon</span>
-        </article>
+          <section class="cr-module" id="module-0" aria-labelledby="h-module-0">
+            <p class="cr-kick">Module 0</p>
+            <h2 id="h-module-0">Start Here: The Map</h2>
+            <p class="cr-blurb">One human approves, agents do the work.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 0.1</p>
+              <h3>One human, many agents</h3>
+              <p>Draw your own chain of command: who records, who plans, who executes, who approves.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/flywheel-lite">Flywheel (short)</a></li></ul>
+            </article>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 0.2</p>
+              <h3>The video flywheel</h3>
+              <p>Run 5 long videos &gt; 4 to 6 Shorts each &gt; 1 mega, all linked.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/flywheel-lite">Flywheel (short)</a></li></ul>
+            </article>
+          </section>
+          <section class="cr-module" id="module-1" aria-labelledby="h-module-1">
+            <p class="cr-kick">Module 1</p>
+            <h2 id="h-module-1">Prompting That Works</h2>
+            <p class="cr-blurb">Four-part prompts and voice-first input.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 1.1</p>
+              <h3>Say it out loud in four parts (RCCF)</h3>
+              <p>Write any prompt as Role / Context / Command / Format and get a usable first answer.</p>
+              
+              <p class="cr-soon">Covered in the flagship lesson above</p>
+              <ul class="cr-res"><li><a href="/courses/free/01-rccf-starter">RCCF starter</a></li></ul>
+            </article>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 1.2</p>
+              <h3>Voice-to-prompt</h3>
+              <p>Dictate an idea and clean it into a tight prompt in one pass.</p>
+              
+              <p class="cr-soon">Covered in the flagship lesson above</p>
+              <ul class="cr-res"><li><a href="/courses/free/02-voice-to-prompt">Voice cleanup prompt</a></li></ul>
+            </article>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 1.3</p>
+              <h3>Handoff messages agents follow</h3>
+              <p>Hand work between AI sessions with one task, one answer.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/07-agent-handoff">Handoff template</a></li></ul>
+            </article>
+          </section>
+          <section class="cr-module" id="module-2" aria-labelledby="h-module-2">
+            <p class="cr-kick">Module 2</p>
+            <h2 id="h-module-2">Build the Agent Team</h2>
+            <p class="cr-blurb">Roles, lanes, one owner per job.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 2.1</p>
+              <h3>Roles, lanes and one owner per job</h3>
+              <p>Split your work into lanes so no two agents touch the same thing.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/guardrails-lite">Guardrails (short)</a></li></ul>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 2.2</p>
+              <h3>Role files for a 7-agent crew</h3>
+              <p class="cr-teaser">Copy our chief-of-staff and security-reviewer role files and stand up your crew. The exact role files behind our crew. Chief of staff, security reviewer and the dispatch format.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 2.3</p>
+              <h3>Dispatch through an atomic work queue</h3>
+              <p class="cr-teaser">Stop duplicate uploads and lost jobs with a SQLite claim queue. The queue that ended double-scheduled videos. Leases, holds and live verification.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <section class="cr-module" id="module-3" aria-labelledby="h-module-3">
+            <p class="cr-kick">Module 3</p>
+            <h2 id="h-module-3">Guardrails and One-Yes Approvals</h2>
+            <p class="cr-blurb">Full automation without losing control.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 3.1</p>
+              <h3>The approvals ledger</h3>
+              <p>Say yes once per task and let every session act on it.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/guardrails-lite">Guardrails (short)</a></li></ul>
+            </article>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 3.2</p>
+              <h3>What agents must never do</h3>
+              <p>Set the 6 hard limits every agent follows.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/guardrails-lite">Guardrails (short)</a></li></ul>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 3.3</p>
+              <h3>The staged executor</h3>
+              <p class="cr-teaser">Route outside writes through a paused-by-default executor with an independent verifier. How uploads go through a gate agents cannot bypass. Rollout plan and incident drill included.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <section class="cr-module" id="module-4" aria-labelledby="h-module-4">
+            <p class="cr-kick">Module 4</p>
+            <h2 id="h-module-4">The Video Factory</h2>
+            <p class="cr-blurb">Raw recording to 4K60 upload package.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 4.1</p>
+              <h3>What a factory edit looks like</h3>
+              <p>See the output: cold open, rating cards, chapters, outro.</p>
+              <div class="cr-player"><iframe src="https://www.youtube-nocookie.com/embed/KtqlF9aHLjE" title="🎬 Every MLBB Entrance Animation, 1h40m" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+              
+              <ul class="cr-res"><li><a href="/courses/free/03-reaction-planner-lite">Reaction planner (lite)</a></li></ul>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 4.2</p>
+              <h3>How I react with my AI factory</h3>
+              <p class="cr-teaser">Watch the full recording-to-edit workflow. Behind the scenes of the factory. Members-only today.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 4.3</p>
+              <h3>Raw to render: the full kit</h3>
+              <p class="cr-teaser">Run transcribe, plan.json, cards, music and 4K60 render end to end. The complete kit: 22 edit rules, plan format and every engine script.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 4.4</p>
+              <h3>Fact-check and teach on screen</h3>
+              <p class="cr-teaser">Add FACT CHECK and LEARN SOMETHING panels with sourced images. The research pass that turns reactions into edutainment.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 4.5</p>
+              <h3>The mega QA gate</h3>
+              <p class="cr-teaser">Never ship a cut-off trailer or mixed-game mega again. The automated gate every 1 h+ video passes before upload.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 4.6</p>
+              <h3>Review series pipeline</h3>
+              <p class="cr-teaser">Turn free talk into an 8 to 14 minute game review with B-roll and a music arc. Beats, transitions, cards and music for an honest review format.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <div class="cr-ad" aria-label="Advertisement slot">Ad placeholder: in feed</div>
+          <section class="cr-module" id="module-5" aria-labelledby="h-module-5">
+            <p class="cr-kick">Module 5</p>
+            <h2 id="h-module-5">The Shorts Factory</h2>
+            <p class="cr-blurb">4 to 6 Shorts per long video.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 5.1</p>
+              <h3>The rules behind 50%+ stayed-to-watch</h3>
+              <p>Apply 8 rules from 292 Shorts of data.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/shorts-lite">Shorts rules (short)</a></li><li><a href="/courses/free/05-shorts-moment-finder-lite">Moment finder</a></li></ul>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 5.2</p>
+              <h3>Neon Shorts + the inverse flywheel</h3>
+              <p class="cr-teaser">Render neon-caption Shorts and roll 3 to 5 into a long video. The full Shorts engine, rollups and clip-farm variants.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <section class="cr-module" id="module-6" aria-labelledby="h-module-6">
+            <p class="cr-kick">Module 6</p>
+            <h2 id="h-module-6">Titles and Thumbnails</h2>
+            <p class="cr-blurb">Click-through without clickbait.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 6.1</p>
+              <h3>The title formula</h3>
+              <p>Write titles as emoji + hook + game + format.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/04-title-pass-lite">Title pass</a></li></ul>
+            </article>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 6.2</p>
+              <h3>Thumbnail A/B rotation</h3>
+              <p>Test 2 to 3 formulas per video and rotate winners.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/thumbnail-ab-lite">A/B rotation (short)</a></li></ul>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 6.3</p>
+              <h3>The full packaging system</h3>
+              <p class="cr-teaser">Build code-drawn composites and run the A/B log to winners. Our formula set, the thumbnail maker and the drop rule after 10 tests.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <section class="cr-module" id="module-7" aria-labelledby="h-module-7">
+            <p class="cr-kick">Module 7</p>
+            <h2 id="h-module-7">Uploads and Members-First</h2>
+            <p class="cr-blurb">Private first, members first, then public.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 7.1</p>
+              <h3>Members-first, then public</h3>
+              <p>Set up a members-first release on every upload.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/upload-lite">Upload flow (short)</a></li></ul>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 7.2</p>
+              <h3>Upload packages + the slot picker</h3>
+              <p class="cr-teaser">Generate packages and pick publish times from your audience data. API uploads, the pace rules from 86 reactions of data and the scheduler.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <section class="cr-module" id="module-8" aria-labelledby="h-module-8">
+            <p class="cr-kick">Module 8</p>
+            <h2 id="h-module-8">Linking and Credits</h2>
+            <p class="cr-blurb">A video is not done until it is linked.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 8.1</p>
+              <h3>Link every video</h3>
+              <p>Link Shorts to long videos, long videos to megas, all to creators.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/flywheel-lite">Flywheel (short)</a></li></ul>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 8.2</p>
+              <h3>Automated credit and link checks</h3>
+              <p class="cr-teaser">Block any package with a missing source or related-video link. The offline checkers that hold a video until every link is in.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <section class="cr-module" id="module-9" aria-labelledby="h-module-9">
+            <p class="cr-kick">Module 9</p>
+            <h2 id="h-module-9">Watchdog and Verification</h2>
+            <p class="cr-blurb">Agents checking agents, cheaply.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 9.1</p>
+              <h3>Cheap checks every 20 minutes</h3>
+              <p>Catch a stuck agent fast without burning your AI budget.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/guardrails-lite">Guardrails (short)</a></li></ul>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 9.2</p>
+              <h3>Verify the live result</h3>
+              <p class="cr-teaser">Close jobs only when the live platform confirms them. The watchdog prompt and the verifier that catches false &#39;done&#39;s.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <section class="cr-module" id="module-10" aria-labelledby="h-module-10">
+            <p class="cr-kick">Module 10</p>
+            <h2 id="h-module-10">Local AI and Hardware</h2>
+            <p class="cr-blurb">Keep working offline and keep the laptop cool.</p>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 10.1</p>
+              <h3>Thermal guard</h3>
+              <p class="cr-teaser">Auto-pause renders when the laptop runs hot, resume when cool. The gate every agent checks before a 4K render.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 10.2</p>
+              <h3>Offline local LLM reviewer</h3>
+              <p class="cr-teaser">Run a 4B model on your GPU as a second reviewer and outage desk. Pinned bundle, offline library and the promotion test.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <section class="cr-module" id="module-11" aria-labelledby="h-module-11">
+            <p class="cr-kick">Module 11</p>
+            <h2 id="h-module-11">Data, Backlogs and the Morning Brief</h2>
+            <p class="cr-blurb">Decide what to record from numbers.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 11.1</p>
+              <h3>The morning brief</h3>
+              <p>Start each day with alerts, 3 record picks and 1 thing to stop.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/06-morning-brief-lite">Morning brief (lite)</a></li></ul>
+            </article>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 11.2</p>
+              <h3>Read your channel brain</h3>
+              <p>Find the format that wins on your channel (ours: megas at 9x).</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/channel-brain-lite">Channel brain (short)</a></li></ul>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 11.3</p>
+              <h3>Backlogs, trackers and the news desk</h3>
+              <p class="cr-teaser">Run the queues, trackers and daily scans behind every pick. Every queue and tracker template plus the daily scanners.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <section class="cr-module" id="module-12" aria-labelledby="h-module-12">
+            <p class="cr-kick">Module 12</p>
+            <h2 id="h-module-12">AI Video Lane: Case Studies</h2>
+            <p class="cr-blurb">What makes an AI video good, from our reactions.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 12.1</p>
+              <h3>First reactions to AI fights</h3>
+              <p>See what an audience reacts to the first time AI animation hits.</p>
+              <div class="cr-player"><iframe src="https://www.youtube-nocookie.com/embed/hYLHlZcvibA" title="🤖 This Is AI!? | Sung Jin-Woo vs Sukuna &amp; More" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+              <div class="cr-player"><iframe src="https://www.youtube-nocookie.com/embed/CvDdGOXqrRw" title="😂 Steve Jobs Uchiha Returns to Destroy AI | Reaction" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+              
+              
+            </article>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 12.2</p>
+              <h3>Rating AI fights</h3>
+              <p>Use our rating lens: choreography, pacing, faces, stakes.</p>
+              <div class="cr-player"><iframe src="https://www.youtube-nocookie.com/embed/IAATs_0Tl-w" title="💥 Saitama vs Yujiro AI Anime Battle | 12/10 Insanity" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+              <div class="cr-player"><iframe src="https://www.youtube-nocookie.com/embed/6KvPRmVdrb4" title="🔥 Broly vs Jiren AI Anime Battles | Two Cuts Rated" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+              <p class="cr-soon">+3 more videos coming soon</p>
+              
+            </article>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 12.3</p>
+              <h3>One fight, many models</h3>
+              <p>Compare how different AI video models handle the same fight.</p>
+              <div class="cr-player"><iframe src="https://www.youtube-nocookie.com/embed/Lu5IPkDRqzI" title="🎬 Aizen vs Yhwach AI Bleach Fight | Reaction" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+              <p class="cr-soon">+1 more video coming soon</p>
+              
+            </article>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 12.4</p>
+              <h3>Spotting AI slop</h3>
+              <p>Call out melted faces, floaty motion and no story.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 12.5</p>
+              <h3>Make a high-craft AI fight</h3>
+              <p class="cr-teaser">Plan and produce a fight with locked keyframes and hit-stops. The 5-stage pipeline from shotlist to 4K60, with the free dry run.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
+          <section class="cr-module" id="module-13" aria-labelledby="h-module-13">
+            <p class="cr-kick">Module 13</p>
+            <h2 id="h-module-13">Scoreboard and Build in Public</h2>
+            <p class="cr-blurb">Make progress visible.</p>
+            <article class="cr-lesson">
+              <p class="cr-kick">Free &middot; Lesson 13.1</p>
+              <h3>Points, quest board, weekly card</h3>
+              <p>Track finished work and post a weekly card from real numbers.</p>
+              
+              <p class="cr-soon">Video coming soon</p>
+              <ul class="cr-res"><li><a href="/courses/free/scoreboard-lite">Scoreboard (short)</a></li></ul>
+            </article>
+            <article class="cr-lesson is-pro">
+              <p class="cr-kick">&#128274; Pro &middot; Lesson 13.2</p>
+              <h3>Red-team every plan</h3>
+              <p class="cr-teaser">Have a second model attack your plan before you run it. The second-opinion loop and debate record we use on every big plan.</p>
+              <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+            </article>
+          </section>
         </div>
-      </section>
 
-      <div class="cr-ad">Ad placeholder 2</div>
-
-      <section class="cr-sec" aria-labelledby="cr-next">
-        <h2 id="cr-next">Want it set up for you?</h2>
-        <p class="cr-lede">Join the waitlist for new lessons, or send a setup inquiry.</p>
-        <div class="cr-actions">
-          <a class="cr-btn" href="/build">Join the waitlist</a>
-          <a class="cr-btn is-outline" href="mailto:hello@khuncamp.com?subject=AI%20automation%20setup%20inquiry">Setup inquiry</a>
-        </div>
-        <p class="cr-note">Affiliate disclosure: some links on this page may be affiliate links. If you buy through one, we may earn a commission at no extra cost to you.</p>
-      </section>
-
-      <div class="cr-ad">Ad placeholder 3</div>
+        <aside class="cr-side">
+          <div class="cr-card is-pro">
+            <p class="cr-kick">Pro</p>
+            <h3>The full pipelines</h3>
+            <p>The video factory kit, the full prompt library, the agent crew setup, the thumbnail, title and upload systems, the thermal guard and the offline local AI setup, with templates and scripts.</p>
+            <a class="cr-btn is-pro" href="/pro-waitlist">Get Pro</a>
+          </div>
+          <div class="cr-card">
+            <p class="cr-kick">Done-For-You</p>
+            <h3>Want us to build yours?</h3>
+            <p>Khun Camp sets up AI content teams for creators and small businesses. Async, email only.</p>
+            <a class="cr-btn" href="mailto:Shawn@getkhuncamp.com?subject=AI%20Automation%20Setup%20Inquiry">Email us</a>
+          </div>
+          <div class="cr-card">
+            <p class="cr-kick">Core stack</p>
+            <h3>Tools shown in lessons</h3>
+            <ul class="cr-tools"><li><a href="https://wisprflow.ai/" target="_blank" rel="noopener">Wispr Flow</a>Voice-to-prompt dictation</li><li><a href="https://claude.ai/" target="_blank" rel="noopener">Claude / Claude Code</a>AI agent builder</li><li><a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">T3 Code</a>Free open-source multi-agent harness</li><li><a href="https://obsproject.com/" target="_blank" rel="noopener">OBS Studio</a>Free screen and multi-track audio capture</li><li><a href="https://ffmpeg.org/" target="_blank" rel="noopener">FFmpeg + NVENC</a>Free 4K60 rendering</li><li><a href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noopener">faster-whisper</a>Local word-timestamp transcription</li></ul>
+            <p class="cr-note">Some tool links on this site may be affiliate links at no extra cost to you. Free lessons stay free.</p>
+          </div>
+          <div class="cr-ad" aria-label="Advertisement slot">Ad placeholder: sidebar</div>
+        </aside>
+      </div>
     </div>
   </main>
 
@@ -141,32 +452,19 @@
     <div class="wrap">
       <div class="footer-editorial">
         <div>
-          <div class="footer-mark">
-            <span>KHUN<b>SHAWN</b></span>
-          </div>
+          <div class="footer-mark"><span>KHUN<b>SHAWN</b></span></div>
           <p class="footer-statement">Gamer. Nomad. Event filmmaker. <span class="text-gold">Author.</span></p>
           <div class="footer-social-plain">
             <a href="https://www.youtube.com/@KhunShawn" aria-label="YouTube" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#FF0000"/><path d="M13 11.5 21.5 16 13 20.5Z" fill="#fff"/></svg></a>
-            <a href="https://www.tiktok.com/@khunshawn1" aria-label="TikTok" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#000"/><path d="M20.7 12.5a5 5 0 0 1-2.9-1V19a5.3 5.3 0 1 1-4.4-5.2v2.6a2.7 2.7 0 1 0 1.9 2.6V6.3h2.5a5 5 0 0 0 2.9 4.4Z" fill="#25F4EE"/><path d="M20.3 12.1a5 5 0 0 1-2.9-1V18.6a5.3 5.3 0 1 1-4.4-5.2v2.6a2.7 2.7 0 1 0 1.9 2.6V5.9h2.5a5 5 0 0 0 2.9 4.4Z" fill="#FE2C55"/><path d="M20 11.8a5 5 0 0 1-2.9-1v6.5a5.3 5.3 0 1 1-4.4-5.2v2.6a2.7 2.7 0 1 0 1.9 2.6V5.6h2.5a5 5 0 0 0 2.9 4.4Z" fill="#fff"/></svg></a>
+            <a href="https://www.tiktok.com/@khunshawn1" aria-label="TikTok" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#000"/><path d="M20 11.8a5 5 0 0 1-2.9-1v6.5a5.3 5.3 0 1 1-4.4-5.2v2.6a2.7 2.7 0 1 0 1.9 2.6V5.6h2.5a5 5 0 0 0 2.9 4.4Z" fill="#fff"/></svg></a>
             <a href="https://www.facebook.com/KhunShawnReacts" aria-label="Facebook" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1877F2"/><path d="M18.5 11h2V7.5h-2.3c-2.6 0-4.2 1.6-4.2 4.3V14H11v3.5h2.9V25h3.6v-7.5h2.9l.5-3.5h-3.4v-2c0-.7.2-1 .9-1z" fill="#fff"/></svg></a>
             <a href="https://www.linkedin.com/in/shawn-arrington-/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0A66C2"/><path d="M9.5 13h3.2v10H9.5zM11.1 8.3a1.85 1.85 0 1 1 0 3.7 1.85 1.85 0 0 1 0-3.7zM15 13h3.1v1.4h.04c.43-.8 1.5-1.7 3.1-1.7 3.3 0 3.9 2.2 3.9 5V23h-3.2v-4.7c0-1.1 0-2.6-1.6-2.6-1.6 0-1.8 1.2-1.8 2.5V23H15Z" fill="#fff"/></svg></a>
           </div>
         </div>
-
         <div class="footer-editorial-right">
           <div>
             <p class="eyebrow" style="margin:0;">Navigate</p>
-            <ul>
-              <li><a href="brands">Brands</a></li>
-              <li><a href="events">Events</a></li>
-              <li><a href="books">Books</a></li>
-              <li><a href="founder">About</a></li>
-              <li><a href="offer">Content service</a></li>
-              <li><a href="proof">Proof</a></li>
-              <li><a href="blog">Blog</a></li>
-              <li><a href="press">Press kit</a></li>
-              <li><a href="contact">Contact</a></li>
-            </ul>
+            <ul><li><a href="/brands">Brands</a></li><li><a href="/events">Events</a></li><li><a href="/books">Books</a></li><li><a href="/founder">About</a></li><li><a href="/offer">Content service</a></li><li><a href="/proof">Proof</a></li><li><a href="/blog">Blog</a></li><li><a href="/press">Press kit</a></li><li><a href="/contact">Contact</a></li></ul>
           </div>
           <div>
             <p class="eyebrow" style="margin:0;">Contact</p>
@@ -174,37 +472,18 @@
               <li><a href="mailto:Shawn@getkhuncamp.com">Shawn@getkhuncamp.com</a></li>
               <li><a href="https://www.youtube.com/@KhunShawn" target="_blank" rel="noopener">KhunShawn on YouTube</a></li>
               <li>Southeast Asia</li>
-              <li class="footer-editorial-legal">
-                <a href="terms">Terms</a>
-                <a href="privacy">Privacy</a>
-              </li>
+              <li class="footer-editorial-legal"><a href="/terms">Terms</a> <a href="/privacy">Privacy</a></li>
             </ul>
           </div>
         </div>
       </div>
-      <div class="footer-bottom-simple">
-        © 2026 KhunShawn (Rashaan Arrington). All rights reserved.
-      </div>
+      <div class="footer-bottom-simple">© 2026 KhunShawn (Rashaan Arrington). All rights reserved.</div>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
-  <script src="js/nav.js?v=17"></script>
-  <script src="js/tracking.js?v=5"></script>
-  <script src="js/main.js?v=22"></script>
-  <script>
-    // Embeds only when a video ID has been filled in. youtube-nocookie still counts watch time.
-    [].forEach.call(document.querySelectorAll(".cr-player[data-video-id]"), function (box) {
-      var id = box.getAttribute("data-video-id");
-      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id;
-      f.title = box.getAttribute("data-title");
-      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      f.allowFullscreen = true;
-      box.innerHTML = "";
-      box.appendChild(f);
-    });
-  </script>
+  <script src="/js/nav.js?v=17"></script>
+  <script src="/js/tracking.js?v=5"></script>
+  <script src="/js/main.js?v=22"></script>
 </body>
 </html>

@@ -1,0 +1,654 @@
+{
+  "version": "3.0",
+  "title": "Khun Camp AI Automations",
+  "tiers": {
+    "free": {
+      "label": "Free"
+    },
+    "pro": {
+      "label": "Pro",
+      "cta": "Get Pro",
+      "href": "/pro-waitlist"
+    }
+  },
+  "flagship": {
+    "id": "flagship",
+    "tier": "free",
+    "title": "AI Automations: Beginner, Advanced & Expert",
+    "outcome": "Go from your first four-part prompt to a raw-recording-to-scheduled-upload loop in one sitting.",
+    "duration": "22 min",
+    "channel": "KhunSpace",
+    "videoIds": [],
+    "videoStatus": "upload pending",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "Intro"
+      },
+      {
+        "t": "0:38",
+        "label": "Beginner: voice-to-prompt"
+      },
+      {
+        "t": "1:40",
+        "label": "Why this works (proof)"
+      },
+      {
+        "t": "3:50",
+        "label": "RCCF in four parts"
+      },
+      {
+        "t": "5:21",
+        "label": "Intermediate: raw recording to scheduled upload"
+      },
+      {
+        "t": "8:15",
+        "label": "Advanced: routines that run while you record"
+      },
+      {
+        "t": "11:15",
+        "label": "Scaling beyond video"
+      },
+      {
+        "t": "16:03",
+        "label": "Honest results"
+      },
+      {
+        "t": "18:49",
+        "label": "Expert: the levels of AI"
+      },
+      {
+        "t": "19:04",
+        "label": "Five steps to build your first loop"
+      }
+    ],
+    "resources": [
+      {
+        "label": "RCCF starter",
+        "path": "prompts/free/01-rccf-starter.md"
+      },
+      {
+        "label": "Voice cleanup prompt",
+        "path": "prompts/free/02-voice-to-prompt.md"
+      }
+    ]
+  },
+  "videos": {
+    "KtqlF9aHLjE": {
+      "title": "🎬 Every MLBB Entrance Animation, 1h40m",
+      "status": "live"
+    },
+    "hYLHlZcvibA": {
+      "title": "🤖 This Is AI!? | Sung Jin-Woo vs Sukuna & More",
+      "status": "live"
+    },
+    "CvDdGOXqrRw": {
+      "title": "😂 Steve Jobs Uchiha Returns to Destroy AI | Reaction",
+      "status": "live"
+    },
+    "IAATs_0Tl-w": {
+      "title": "💥 Saitama vs Yujiro AI Anime Battle | 12/10 Insanity",
+      "status": "live"
+    },
+    "6KvPRmVdrb4": {
+      "title": "🔥 Broly vs Jiren AI Anime Battles | Two Cuts Rated",
+      "status": "live"
+    },
+    "y7afsWjeeN8": {
+      "title": "⚔️ Kakashi vs Gojo AI Anime Battle | Tactical Fight",
+      "status": "scheduled",
+      "availableFrom": "2026-12-28T16:15:00Z"
+    },
+    "KvcLh4ArhSI": {
+      "title": "🏆 Sukuna vs All Upper Moons AI Battle | Reaction",
+      "status": "scheduled",
+      "availableFrom": "2026-12-30T08:00:00Z"
+    },
+    "zdPy98gwlJI": {
+      "title": "🐉 SSJ4 Goku Saves the Multiverse | AI Battle React",
+      "status": "scheduled",
+      "availableFrom": "2026-12-31T14:00:00Z"
+    },
+    "Lu5IPkDRqzI": {
+      "title": "🎬 Aizen vs Yhwach AI Bleach Fight | Reaction",
+      "status": "live"
+    },
+    "q2rs8e5fDkI": {
+      "title": "🌌 Aizen vs Yhwach AI Fan Film | 9 Models Went Crazy",
+      "status": "scheduled",
+      "availableFrom": "2026-12-29T17:00:00Z"
+    }
+  },
+  "modules": [
+    {
+      "number": 0,
+      "title": "Start Here: The Map",
+      "blurb": "One human approves, agents do the work.",
+      "lessons": [
+        {
+          "id": "0.1",
+          "tier": "free",
+          "title": "One human, many agents",
+          "outcome": "Draw your own chain of command: who records, who plans, who executes, who approves.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Flywheel (short)",
+              "path": "pipelines/free/flywheel-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "0.2",
+          "tier": "free",
+          "title": "The video flywheel",
+          "outcome": "Run 5 long videos > 4 to 6 Shorts each > 1 mega, all linked.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Flywheel (short)",
+              "path": "pipelines/free/flywheel-lite.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 1,
+      "title": "Prompting That Works",
+      "blurb": "Four-part prompts and voice-first input.",
+      "lessons": [
+        {
+          "id": "1.1",
+          "tier": "free",
+          "title": "Say it out loud in four parts (RCCF)",
+          "outcome": "Write any prompt as Role / Context / Command / Format and get a usable first answer.",
+          "videoIds": [],
+          "videoStatus": "flagship chapter",
+          "resources": [
+            {
+              "label": "RCCF starter",
+              "path": "prompts/free/01-rccf-starter.md"
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "tier": "free",
+          "title": "Voice-to-prompt",
+          "outcome": "Dictate an idea and clean it into a tight prompt in one pass.",
+          "videoIds": [],
+          "videoStatus": "flagship chapter",
+          "resources": [
+            {
+              "label": "Voice cleanup prompt",
+              "path": "prompts/free/02-voice-to-prompt.md"
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "tier": "free",
+          "title": "Handoff messages agents follow",
+          "outcome": "Hand work between AI sessions with one task, one answer.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Handoff template",
+              "path": "prompts/free/07-agent-handoff.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Build the Agent Team",
+      "blurb": "Roles, lanes, one owner per job.",
+      "lessons": [
+        {
+          "id": "2.1",
+          "tier": "free",
+          "title": "Roles, lanes and one owner per job",
+          "outcome": "Split your work into lanes so no two agents touch the same thing.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Guardrails (short)",
+              "path": "pipelines/free/guardrails-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "tier": "pro",
+          "title": "Role files for a 7-agent crew",
+          "outcome": "Copy our chief-of-staff and security-reviewer role files and stand up your crew.",
+          "teaser": "The exact role files behind our crew. Chief of staff, security reviewer and the dispatch format."
+        },
+        {
+          "id": "2.3",
+          "tier": "pro",
+          "title": "Dispatch through an atomic work queue",
+          "outcome": "Stop duplicate uploads and lost jobs with a SQLite claim queue.",
+          "teaser": "The queue that ended double-scheduled videos. Leases, holds and live verification."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Guardrails and One-Yes Approvals",
+      "blurb": "Full automation without losing control.",
+      "lessons": [
+        {
+          "id": "3.1",
+          "tier": "free",
+          "title": "The approvals ledger",
+          "outcome": "Say yes once per task and let every session act on it.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Guardrails (short)",
+              "path": "pipelines/free/guardrails-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "tier": "free",
+          "title": "What agents must never do",
+          "outcome": "Set the 6 hard limits every agent follows.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Guardrails (short)",
+              "path": "pipelines/free/guardrails-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "tier": "pro",
+          "title": "The staged executor",
+          "outcome": "Route outside writes through a paused-by-default executor with an independent verifier.",
+          "teaser": "How uploads go through a gate agents cannot bypass. Rollout plan and incident drill included."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The Video Factory",
+      "blurb": "Raw recording to 4K60 upload package.",
+      "lessons": [
+        {
+          "id": "4.1",
+          "tier": "free",
+          "title": "What a factory edit looks like",
+          "outcome": "See the output: cold open, rating cards, chapters, outro.",
+          "videoIds": [
+            "KtqlF9aHLjE"
+          ],
+          "videoStatus": "live",
+          "resources": [
+            {
+              "label": "Reaction planner (lite)",
+              "path": "prompts/free/03-reaction-planner-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "tier": "pro",
+          "title": "How I react with my AI factory",
+          "outcome": "Watch the full recording-to-edit workflow.",
+          "teaser": "Behind the scenes of the factory. Members-only today."
+        },
+        {
+          "id": "4.3",
+          "tier": "pro",
+          "title": "Raw to render: the full kit",
+          "outcome": "Run transcribe, plan.json, cards, music and 4K60 render end to end.",
+          "teaser": "The complete kit: 22 edit rules, plan format and every engine script."
+        },
+        {
+          "id": "4.4",
+          "tier": "pro",
+          "title": "Fact-check and teach on screen",
+          "outcome": "Add FACT CHECK and LEARN SOMETHING panels with sourced images.",
+          "teaser": "The research pass that turns reactions into edutainment."
+        },
+        {
+          "id": "4.5",
+          "tier": "pro",
+          "title": "The mega QA gate",
+          "outcome": "Never ship a cut-off trailer or mixed-game mega again.",
+          "teaser": "The automated gate every 1 h+ video passes before upload."
+        },
+        {
+          "id": "4.6",
+          "tier": "pro",
+          "title": "Review series pipeline",
+          "outcome": "Turn free talk into an 8 to 14 minute game review with B-roll and a music arc.",
+          "teaser": "Beats, transitions, cards and music for an honest review format."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "The Shorts Factory",
+      "blurb": "4 to 6 Shorts per long video.",
+      "lessons": [
+        {
+          "id": "5.1",
+          "tier": "free",
+          "title": "The rules behind 50%+ stayed-to-watch",
+          "outcome": "Apply 8 rules from 292 Shorts of data.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Shorts rules (short)",
+              "path": "pipelines/free/shorts-lite.md"
+            },
+            {
+              "label": "Moment finder",
+              "path": "prompts/free/05-shorts-moment-finder-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "tier": "pro",
+          "title": "Neon Shorts + the inverse flywheel",
+          "outcome": "Render neon-caption Shorts and roll 3 to 5 into a long video.",
+          "teaser": "The full Shorts engine, rollups and clip-farm variants."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Titles and Thumbnails",
+      "blurb": "Click-through without clickbait.",
+      "lessons": [
+        {
+          "id": "6.1",
+          "tier": "free",
+          "title": "The title formula",
+          "outcome": "Write titles as emoji + hook + game + format.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Title pass",
+              "path": "prompts/free/04-title-pass-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "tier": "free",
+          "title": "Thumbnail A/B rotation",
+          "outcome": "Test 2 to 3 formulas per video and rotate winners.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "A/B rotation (short)",
+              "path": "pipelines/free/thumbnail-ab-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "tier": "pro",
+          "title": "The full packaging system",
+          "outcome": "Build code-drawn composites and run the A/B log to winners.",
+          "teaser": "Our formula set, the thumbnail maker and the drop rule after 10 tests."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Uploads and Members-First",
+      "blurb": "Private first, members first, then public.",
+      "lessons": [
+        {
+          "id": "7.1",
+          "tier": "free",
+          "title": "Members-first, then public",
+          "outcome": "Set up a members-first release on every upload.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Upload flow (short)",
+              "path": "pipelines/free/upload-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "tier": "pro",
+          "title": "Upload packages + the slot picker",
+          "outcome": "Generate packages and pick publish times from your audience data.",
+          "teaser": "API uploads, the pace rules from 86 reactions of data and the scheduler."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Linking and Credits",
+      "blurb": "A video is not done until it is linked.",
+      "lessons": [
+        {
+          "id": "8.1",
+          "tier": "free",
+          "title": "Link every video",
+          "outcome": "Link Shorts to long videos, long videos to megas, all to creators.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Flywheel (short)",
+              "path": "pipelines/free/flywheel-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "8.2",
+          "tier": "pro",
+          "title": "Automated credit and link checks",
+          "outcome": "Block any package with a missing source or related-video link.",
+          "teaser": "The offline checkers that hold a video until every link is in."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Watchdog and Verification",
+      "blurb": "Agents checking agents, cheaply.",
+      "lessons": [
+        {
+          "id": "9.1",
+          "tier": "free",
+          "title": "Cheap checks every 20 minutes",
+          "outcome": "Catch a stuck agent fast without burning your AI budget.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Guardrails (short)",
+              "path": "pipelines/free/guardrails-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "tier": "pro",
+          "title": "Verify the live result",
+          "outcome": "Close jobs only when the live platform confirms them.",
+          "teaser": "The watchdog prompt and the verifier that catches false 'done's."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Local AI and Hardware",
+      "blurb": "Keep working offline and keep the laptop cool.",
+      "lessons": [
+        {
+          "id": "10.1",
+          "tier": "pro",
+          "title": "Thermal guard",
+          "outcome": "Auto-pause renders when the laptop runs hot, resume when cool.",
+          "teaser": "The gate every agent checks before a 4K render."
+        },
+        {
+          "id": "10.2",
+          "tier": "pro",
+          "title": "Offline local LLM reviewer",
+          "outcome": "Run a 4B model on your GPU as a second reviewer and outage desk.",
+          "teaser": "Pinned bundle, offline library and the promotion test."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Data, Backlogs and the Morning Brief",
+      "blurb": "Decide what to record from numbers.",
+      "lessons": [
+        {
+          "id": "11.1",
+          "tier": "free",
+          "title": "The morning brief",
+          "outcome": "Start each day with alerts, 3 record picks and 1 thing to stop.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Morning brief (lite)",
+              "path": "prompts/free/06-morning-brief-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "11.2",
+          "tier": "free",
+          "title": "Read your channel brain",
+          "outcome": "Find the format that wins on your channel (ours: megas at 9x).",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Channel brain (short)",
+              "path": "pipelines/free/channel-brain-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "11.3",
+          "tier": "pro",
+          "title": "Backlogs, trackers and the news desk",
+          "outcome": "Run the queues, trackers and daily scans behind every pick.",
+          "teaser": "Every queue and tracker template plus the daily scanners."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "AI Video Lane: Case Studies",
+      "blurb": "What makes an AI video good, from our reactions.",
+      "lessons": [
+        {
+          "id": "12.1",
+          "tier": "free",
+          "title": "First reactions to AI fights",
+          "outcome": "See what an audience reacts to the first time AI animation hits.",
+          "videoIds": [
+            "hYLHlZcvibA",
+            "CvDdGOXqrRw"
+          ],
+          "videoStatus": "live",
+          "resources": []
+        },
+        {
+          "id": "12.2",
+          "tier": "free",
+          "title": "Rating AI fights",
+          "outcome": "Use our rating lens: choreography, pacing, faces, stakes.",
+          "videoIds": [
+            "IAATs_0Tl-w",
+            "6KvPRmVdrb4",
+            "y7afsWjeeN8",
+            "KvcLh4ArhSI",
+            "zdPy98gwlJI"
+          ],
+          "videoStatus": "live + scheduled",
+          "resources": []
+        },
+        {
+          "id": "12.3",
+          "tier": "free",
+          "title": "One fight, many models",
+          "outcome": "Compare how different AI video models handle the same fight.",
+          "videoIds": [
+            "Lu5IPkDRqzI",
+            "q2rs8e5fDkI"
+          ],
+          "videoStatus": "live + scheduled",
+          "resources": []
+        },
+        {
+          "id": "12.4",
+          "tier": "free",
+          "title": "Spotting AI slop",
+          "outcome": "Call out melted faces, floaty motion and no story.",
+          "videoIds": [],
+          "videoStatus": "pending",
+          "resources": []
+        },
+        {
+          "id": "12.5",
+          "tier": "pro",
+          "title": "Make a high-craft AI fight",
+          "outcome": "Plan and produce a fight with locked keyframes and hit-stops.",
+          "teaser": "The 5-stage pipeline from shotlist to 4K60, with the free dry run."
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Scoreboard and Build in Public",
+      "blurb": "Make progress visible.",
+      "lessons": [
+        {
+          "id": "13.1",
+          "tier": "free",
+          "title": "Points, quest board, weekly card",
+          "outcome": "Track finished work and post a weekly card from real numbers.",
+          "videoIds": [],
+          "videoStatus": "to record",
+          "resources": [
+            {
+              "label": "Scoreboard (short)",
+              "path": "pipelines/free/scoreboard-lite.md"
+            }
+          ]
+        },
+        {
+          "id": "13.2",
+          "tier": "pro",
+          "title": "Red-team every plan",
+          "outcome": "Have a second model attack your plan before you run it.",
+          "teaser": "The second-opinion loop and debate record we use on every big plan."
+        }
+      ]
+    }
+  ]
+}

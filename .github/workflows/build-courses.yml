@@ -1,0 +1,22 @@
+name: Rebuild courses page
+# Scheduled videos appear only on a new build. Runs from the default branch only, so it starts after launch.
+on:
+  schedule:
+    - cron: "20 8,14,17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/courses/build.mjs
+      - run: |
+          git config user.name "courses-bot"
+          git config user.email "courses-bot@users.noreply.github.com"
+          git add courses.html build.html pro-waitlist.html courses/free
+          git diff --cached --quiet || (git commit -m "Rebuild courses page" && git push)
