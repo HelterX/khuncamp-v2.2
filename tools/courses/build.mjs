@@ -42,9 +42,9 @@ const checkout = {
 };
 
 // ---------- affiliates (Gumroad runs the program) ----------
-// Paste Gumroad's affiliate signup link here when Shawn sends it. Until it is a real https link,
+// Gumroad's affiliate signup form; Shawn approves each request there. If this is ever not a real https link,
 // the join buttons on /affiliates read "Signups open soon" and go nowhere.
-const AFFILIATE_SIGNUP_URL = "AFFILIATE_SIGNUP_URL";
+const AFFILIATE_SIGNUP_URL = "https://rdaexplorer2.gumroad.com/affiliates";
 
 // The site's smooth scroll would move the page behind the open overlay instead of scrolling the overlay.
 const overlayScrollFix = `  <script>
