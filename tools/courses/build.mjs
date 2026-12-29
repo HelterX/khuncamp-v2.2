@@ -19,7 +19,7 @@ const FREE = join(HERE, "free");
 const OUT_FREE = join(ROOT, "courses", "free");
 const KIT = join(ROOT, "affiliates", "kit"); // promo images affiliates can download
 
-const NOINDEX = true; // set to false, and add the pages to sitemap.xml, when Shawn approves the launch
+const NOINDEX = false; // live: Shawn approved the launch
 const CSS_V = 5;
 const STATION_CSS_V = 5;
 const PRO_CSS_V = 4;

@@ -60,7 +60,7 @@ ${lessons.map((l) => `<li><span class="nb-lid">PRO // ${esc(l.id)}</span><b>${es
 <div class="nb-faq">
 <details><summary>Do I need to code?</summary><p>No. You need an AI coding agent (Claude Code, Codex or Gemini CLI). The pipelines are written as specs it builds from. You copy, paste and approve.</p></details>
 <details><summary>What happens if I cancel?</summary><p>You keep the files you downloaded. You stop getting the weekly update and new files.</p></details>
-<details><summary>Can I get a refund?</summary><p>Refunds follow Gumroad's standard refund policy, shown at checkout. <a href="mailto:${email}">Email me</a> if something's wrong with your files.</p></details>
+<details><summary>Can I get a refund?</summary><p>Gumroad's standard refund policy applies. <a href="mailto:${email}">Email me</a> if something's wrong with your files.</p></details>
 </div>
 </section>
 <section class="nb-finish" id="waitlist" aria-labelledby="h-wl">
